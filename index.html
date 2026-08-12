@@ -3,37 +3,237 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Carta digital de Aforo: café de especialidad, menú del mediodía, tapeo, cocteles de autor y vinos en Córdoba."
+    />
+    <meta property="og:title" content="Aforo | Carta digital" />
+    <meta
+      property="og:description"
+      content="Café de especialidad, menú del mediodía, tapeo y cocteles de autor en Córdoba."
+    />
+    <meta property="og:image" content="assets/portadas/aforo-barra.jpg" />
+    <meta name="theme-color" content="#17120e" />
     <title>Aforo | Carta digital</title>
-    <style>
-      body {
-        display: grid;
-        min-height: 100dvh;
-        place-items: center;
-        margin: 0;
-        background: #c2603c;
-        color: #fdf6f1;
-        font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
-        text-align: center;
-      }
-      h1 {
-        margin: 0 0 0.5rem;
-        font-size: clamp(3rem, 14vw, 6rem);
-        letter-spacing: -0.02em;
-      }
-      p {
-        margin: 0;
-        font-size: 0.8rem;
-        font-weight: 700;
-        letter-spacing: 0.24em;
-        text-transform: uppercase;
-        opacity: 0.75;
-      }
-    </style>
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      if (!location.hash) window.scrollTo(0, 0);
+      window.addEventListener("pageshow", function (e) {
+        if (e.persisted && !location.hash) window.scrollTo(0, 0);
+      });
+    </script>
   </head>
   <body>
-    <div>
-      <h1>Aforo</h1>
-      <p>Carta digital &middot; en construcci&oacute;n</p>
-    </div>
+    <main>
+      <section class="hero" id="inicio">
+        <img
+          class="hero__photo"
+          src="assets/portadas/aforo-barra.jpg"
+          alt="La barra de Aforo vista desde la vereda, de noche"
+        />
+        <div class="hero__shade"></div>
+
+        <div class="hero__content">
+          <span class="brand-mark">
+            <img src="assets/brand/aforo-mark-white.png" alt="Aforo" />
+          </span>
+          <p class="eyebrow">Carta digital</p>
+          <h1>Aforo</h1>
+          <p class="hero__tagline">
+            Café de especialidad de día, refugio de noche. Cocina de barrio, tapeo para compartir y
+            cocteles de autor.
+          </p>
+          <div class="hero__actions">
+            <button
+              class="btn btn--brand"
+              onclick="document.getElementById('carta').scrollIntoView({ behavior: 'smooth' })"
+            >
+              Ver la carta
+            </button>
+            <a
+              class="btn btn--ghost"
+              href="https://wa.me/5493518910921?text=Hola%20Aforo,%20quer%C3%ADa%20hacerte%20una%20pregunta"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="fill">
+                <path
+                  d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2Zm5.83 14.16c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.09.11-1.76-.11-.4-.13-.93-.3-1.6-.6-2.8-1.21-4.63-4.03-4.77-4.21-.14-.19-1.14-1.52-1.14-2.9 0-1.38.72-2.06.98-2.34.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.52 1.9 1.05.94 1.93 1.23 2.21 1.37.28.14.44.12.61-.07.16-.19.7-.81.89-1.09.19-.28.37-.23.62-.14.26.09 1.63.77 1.91.91.28.14.47.21.53.33.07.12.07.68-.17 1.36Z"
+                />
+              </svg>
+              Escribinos
+            </a>
+          </div>
+        </div>
+
+        <span class="hero__scroll">Deslizá</span>
+      </section>
+
+      <section class="section-picker wrap" id="carta" aria-label="Secciones de la carta">
+        <div class="section-title">
+          <p>Nuestra carta</p>
+          <h2>¿Qué te tentamos?</h2>
+        </div>
+        <div class="section-picker__grid">
+          <!-- Las tarjetas se arman desde assets/menu-data.js -->
+          <a class="section-card" href="mediodia.html">
+            <span class="section-card__index">01</span>
+            <div class="section-card__body"><span>Mediodía</span></div>
+          </a>
+          <a class="section-card" href="cafeteria.html">
+            <span class="section-card__index">02</span>
+            <div class="section-card__body"><span>Cafetería</span></div>
+          </a>
+          <a class="section-card" href="tapeo.html">
+            <span class="section-card__index">03</span>
+            <div class="section-card__body"><span>Tapeo</span></div>
+          </a>
+          <a class="section-card" href="bebidas.html">
+            <span class="section-card__index">04</span>
+            <div class="section-card__body"><span>Bebidas</span></div>
+          </a>
+        </div>
+      </section>
+
+      <section class="strip" aria-hidden="true">
+        <img src="assets/portadas/aforo-vereda.jpg" alt="" loading="lazy" />
+        <div class="strip__content">
+          <p>&ldquo;De las mejores noches hay poco contenido.&rdquo;</p>
+          <small>Aforo · Córdoba</small>
+        </div>
+      </section>
+
+      <section class="blocks wrap">
+        <div class="block">
+          <p class="block__label">Reservas y consultas</p>
+          <h2>Escribinos por WhatsApp</h2>
+          <p>
+            Reservas, eventos privados y pedidos: contestamos por WhatsApp y te confirmamos en
+            minutos.
+          </p>
+          <a
+            class="btn btn--whatsapp"
+            href="https://wa.me/5493518910921?text=Hola%20Aforo,%20quer%C3%ADa%20hacerte%20una%20pregunta"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="fill">
+              <path
+                d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2Zm5.83 14.16c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.09.11-1.76-.11-.4-.13-.93-.3-1.6-.6-2.8-1.21-4.63-4.03-4.77-4.21-.14-.19-1.14-1.52-1.14-2.9 0-1.38.72-2.06.98-2.34.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.52 1.9 1.05.94 1.93 1.23 2.21 1.37.28.14.44.12.61-.07.16-.19.7-.81.89-1.09.19-.28.37-.23.62-.14.26.09 1.63.77 1.91.91.28.14.47.21.53.33.07.12.07.68-.17 1.36Z"
+              />
+            </svg>
+            Escribinos ahora
+          </a>
+        </div>
+
+        <div class="block">
+          <p class="block__label">Seguinos</p>
+          <h2>Instagram</h2>
+          <p>Novedades, postre del día y las noches que sí quedaron grabadas.</p>
+          <a
+            class="btn btn--outline"
+            href="https://www.instagram.com/afororefugio/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect
+                x="3"
+                y="3"
+                width="18"
+                height="18"
+                rx="5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              />
+              <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" />
+            </svg>
+            @afororefugio
+          </a>
+        </div>
+
+        <div class="block">
+          <p class="block__label">Dónde estamos</p>
+          <h2>Cómo llegar</h2>
+          <p>Estamos en Córdoba capital. Tocá el mapa y te llevamos hasta la puerta.</p>
+          <div class="block__buttons">
+            <a
+              class="btn btn--outline"
+              href="https://maps.app.goo.gl/V8pfnGZsgNxVZj3B9"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Abrir en Google Maps
+            </a>
+          </div>
+          <div class="map">
+            <iframe
+              src="https://www.google.com/maps?q=Aforo%20Refugio%2C%20C%C3%B3rdoba%2C%20Argentina&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Ubicación de Aforo"
+            ></iframe>
+          </div>
+        </div>
+
+        <div class="block">
+          <p class="block__label">Gracias por venir</p>
+          <h2>Dejanos tu reseña</h2>
+          <p>Si la pasaste bien, contalo. Nos ayuda muchísimo a que más gente nos encuentre.</p>
+          <a
+            class="btn btn--brand"
+            href="https://search.google.com/local/writereview?placeid=ChIJf2lwZQCjMpQRvr2RwRlbsK0"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Escribir una reseña
+          </a>
+        </div>
+      </section>
+
+      <footer>
+        <div class="wrap">
+          <div>
+            <img src="assets/brand/aforo-mark-white.png" alt="Aforo" />
+            <h3>Aforo</h3>
+            <p><strong>Córdoba, Argentina</strong></p>
+            <!-- TODO: reemplazar por la dirección y los horarios reales del local -->
+            <p>Horarios y reservas por WhatsApp.</p>
+          </div>
+          <div>
+            <div class="footer__links">
+              <a href="mediodia.html">Mediodía</a>
+              <a href="cafeteria.html">Cafetería</a>
+              <a href="tapeo.html">Tapeo</a>
+              <a href="bebidas.html">Bebidas</a>
+              <a href="https://www.instagram.com/afororefugio/" target="_blank" rel="noopener noreferrer">Instagram</a>
+              <a href="https://maps.app.goo.gl/V8pfnGZsgNxVZj3B9" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+            </div>
+            <p class="footer__legal">Los precios pueden variar sin previo aviso.</p>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <a
+      class="wa-float"
+      href="https://wa.me/5493518910921?text=Hola%20Aforo,%20quer%C3%ADa%20hacerte%20una%20pregunta"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Escribinos por WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2Zm5.83 14.16c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.09.11-1.76-.11-.4-.13-.93-.3-1.6-.6-2.8-1.21-4.63-4.03-4.77-4.21-.14-.19-1.14-1.52-1.14-2.9 0-1.38.72-2.06.98-2.34.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.52 1.9 1.05.94 1.93 1.23 2.21 1.37.28.14.44.12.61-.07.16-.19.7-.81.89-1.09.19-.28.37-.23.62-.14.26.09 1.63.77 1.91.91.28.14.47.21.53.33.07.12.07.68-.17 1.36Z"
+        />
+      </svg>
+    </a>
+
+    <script src="assets/menu-data.js"></script>
+    <script src="assets/menu-renderer.js"></script>
   </body>
 </html>
