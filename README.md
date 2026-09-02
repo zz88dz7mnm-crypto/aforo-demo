@@ -21,6 +21,7 @@ bebidas-*.html                vermut y cervezas, cocteles, autor, vinos, destila
 styles.css                    todos los estilos
 assets/menu-data.js           ← TODA la carta (precios, descripciones, agotados)
 assets/menu-renderer.js       arma las páginas a partir de esos datos
+assets/reveal.js              anima tarjetas, categorías e ítems al entrar en pantalla
 assets/brand/                 logo (versión blanca, oscura y el círculo original)
 assets/portadas/              fotos del local
 ```

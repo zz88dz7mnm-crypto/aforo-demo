@@ -16,6 +16,12 @@
     <meta name="theme-color" content="#17120e" />
     <title>Aforo | Carta digital</title>
     <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,380..600&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="styles.css" />
     <script>
       if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -28,19 +34,27 @@
   <body>
     <main>
       <section class="hero" id="inicio">
-        <img
-          class="hero__photo"
-          src="assets/portadas/aforo-barra.jpg"
-          alt="La barra de Aforo vista desde la vereda, de noche"
-        />
-        <div class="hero__shade"></div>
+        <div class="hero__photo-panel">
+          <img
+            class="hero__photo"
+            src="assets/portadas/aforo-barra.jpg"
+            alt="La barra de Aforo vista desde la vereda, de noche"
+          />
+          <div class="hero__shade"></div>
+        </div>
 
         <div class="hero__content">
           <span class="brand-mark">
             <img src="assets/brand/aforo-mark-white.png" alt="Aforo" />
           </span>
           <p class="eyebrow">Carta digital</p>
-          <h1>Aforo</h1>
+          <h1 aria-label="Aforo">
+            <span class="letter" style="--i: 0" aria-hidden="true">A</span>
+            <span class="letter" style="--i: 1" aria-hidden="true">f</span>
+            <span class="letter" style="--i: 2" aria-hidden="true">o</span>
+            <span class="letter" style="--i: 3" aria-hidden="true">r</span>
+            <span class="letter" style="--i: 4" aria-hidden="true">o</span>
+          </h1>
           <p class="hero__tagline">Café de especialidad de día, refugio de noche.</p>
           <div class="hero__actions">
             <button
@@ -67,6 +81,25 @@
 
         <span class="hero__scroll">Deslizá</span>
       </section>
+
+      <nav class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <div class="marquee__set">
+            <span>Café de especialidad</span>
+            <span>Menú del mediodía</span>
+            <span>Tapeo para compartir</span>
+            <span>Cocteles de autor</span>
+            <span>Vinos y vermut</span>
+          </div>
+          <div class="marquee__set">
+            <span>Café de especialidad</span>
+            <span>Menú del mediodía</span>
+            <span>Tapeo para compartir</span>
+            <span>Cocteles de autor</span>
+            <span>Vinos y vermut</span>
+          </div>
+        </div>
+      </nav>
 
       <section class="section-picker wrap" id="carta" aria-label="Secciones de la carta">
         <div class="section-title">
@@ -220,5 +253,6 @@
 
     <script src="assets/menu-data.js"></script>
     <script src="assets/menu-renderer.js"></script>
+    <script src="assets/reveal.js"></script>
   </body>
 </html>
