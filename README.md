@@ -5,6 +5,26 @@ with US pricing, to show prospects as a model. WhatsApp (0000000), Instagram,
 Google Maps, the review button and the address are placeholders that point to
 no real account, number or location.
 
+## Run it locally (menu + admin panel)
+
+```bash
+node server.js
+```
+
+Open http://localhost:3000 for the menu and http://localhost:3000/admin.html
+for the admin panel (user `aforo`, password `admin`). Without a `.env`, data is
+kept in `.local-data/db.json`.
+
+## Admin panel online (Supabase + Vercel)
+
+1. In Supabase → SQL Editor, run `supabase-setup.sql`.
+2. Copy `.env.example` to `.env` with `SUPABASE_URL` and `SUPABASE_SERVICE_KEY`,
+   then `npm install` and `npm run seed` (creates user `aforo` / `admin`).
+3. In Vercel → Environment Variables, add the same two variables and redeploy.
+
+Without those variables the public menu still works (it falls back to
+`assets/menu-data.js`), but the admin panel cannot sign in.
+
 ## Deploy on Vercel
 
 Framework preset **Other**, no build command, output directory = repo root.

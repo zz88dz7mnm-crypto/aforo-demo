@@ -1,0 +1,16 @@
+{
+  "name": "aforo-carta",
+  "version": "1.0.0",
+  "description": "Aforo digital menu with an admin panel backed by Supabase, ready to deploy on Vercel.",
+  "private": true,
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node scripts/seed.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.110.7"
+  }
+}

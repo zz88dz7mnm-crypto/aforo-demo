@@ -1,2 +1,7 @@
 README.md
 presentacion-cliente.txt
+scripts
+supabase-setup.sql
+server.js
+.env.example
+.local-data

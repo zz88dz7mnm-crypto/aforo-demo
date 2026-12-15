@@ -4,8 +4,8 @@
  * Reads window.DEFAULT_MENU_DATA (assets/menu-data.js) and builds the home
  * page cards and every menu page.
  *
- * Once a database exists, set window.MENU_API = true: the renderer will fetch
- * /api/menu and only use the flat file as a fallback.
+ * It first asks /api/menu (the database the admin panel edits). If that is not
+ * available (static hosting, file://), it falls back to the flat file.
  */
 (function () {
   const CHANNEL_NAME = "menu-updates";
@@ -19,7 +19,6 @@
   }
 
   async function getData() {
-    if (!window.MENU_API) return fallback();
     try {
       const response = await fetch("/api/menu", { cache: "no-store" });
       if (!response.ok) throw new Error("bad-status");
@@ -27,6 +26,10 @@
     } catch (error) {
       return fallback();
     }
+  }
+
+  function escapeHtml(text) {
+    return String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   }
 
   function el(tag, className, text) {
@@ -139,8 +142,8 @@
 
     if (page.note) {
       const note = el("p", "menu-note");
-      // El texto sale de menu-data.js, que es contenido propio del sitio.
-      note.innerHTML = page.note;
+      // Notes allow <strong> for emphasis; everything else is shown as text.
+      note.innerHTML = escapeHtml(page.note).replace(/&lt;(\/?)strong&gt;/g, "<$1strong>");
       section.appendChild(note);
     }
 
