@@ -1,0 +1,109 @@
+AFORO — CARTA DIGITAL
+Cómo funciona tu página
+=======================================================================
+
+QUÉ ES
+
+Es la carta de Aforo en versión web, pensada para el celular. El cliente
+escanea el QR de la mesa (o entra por el link de Instagram o de Google) y ve
+toda la carta al instante, sin bajar ninguna app. También funciona en
+computadora.
+
+La dirección de la página es:  https://aforo-demo.vercel.app
+
+
+-----------------------------------------------------------------------
+1. LO QUE VE TU CLIENTE
+-----------------------------------------------------------------------
+
+Portada
+  - Foto del local, el logo de Aforo y la frase "Café de especialidad de día,
+    refugio de noche".
+  - Dos botones a la vista: "Ver la carta" y "Escribinos" (WhatsApp).
+
+La carta, dividida en secciones
+  1. Mediodía: menú del día, ensaladas, woks y sorrentinos.
+  2. Cafetería: café de especialidad, panadería y desayunos.
+  3. Tapeo: platos para compartir a la tarde y a la noche.
+  4. Bebidas, con sus propias subsecciones:
+       - Vermut y cervezas
+       - Cocteles
+       - Cocteles de autor
+       - Vinos
+       - Destilados
+       - Sin alcohol
+
+  Cada producto aparece con su nombre, su descripción y su precio. Si algo se
+  terminó, aparece atenuado con el cartel "Agotado", así nadie pide lo que no
+  hay.
+
+Contacto y redes, en la misma página
+  - Botón de WhatsApp siempre a mano para reservas, eventos y consultas.
+  - Acceso directo a tu Instagram.
+  - Mapa y botón "Cómo llegar" que abre Google Maps.
+  - Botón para que el cliente deje una reseña en Google, lo que ayuda a que
+    más gente los encuentre.
+
+Diseño
+  - Hecho a medida con la identidad de Aforo: colores, tipografía y fotos del
+    local.
+  - Carga rápido y se adapta a cualquier pantalla.
+
+
+-----------------------------------------------------------------------
+2. EL PANEL DE ADMINISTRACIÓN
+-----------------------------------------------------------------------
+
+Vas a tener un panel privado, con usuario y contraseña, desde donde manejás
+toda la carta vos mismo, desde el celular o la compu, sin depender de nadie.
+Cada cambio que guardás se ve en la página al momento.
+
+Funciones del panel:
+
+  1. Ingreso seguro
+     Acceso con usuario y contraseña. Solo vos y quien vos autorices pueden
+     entrar.
+
+  2. Productos
+     - Agregar un producto nuevo (nombre, descripción y precio).
+     - Editar cualquier producto existente.
+     - Eliminar productos que ya no van.
+
+  3. Precios
+     - Cambiar el precio de cualquier producto en segundos.
+     - Productos sin precio visible cuando no hace falta (por ejemplo, los
+       platos que entran en el menú del mediodía).
+
+  4. Agotados
+     - Marcar un producto como "Agotado" con un toque, y volver a activarlo
+       cuando haya.
+     - También se puede marcar una categoría o una sección entera (por
+       ejemplo, apagar todo el Mediodía fuera de horario).
+
+  5. Secciones y categorías
+     - Crear, renombrar u ordenar categorías dentro de cada sección.
+     - Cambiar el orden en que aparecen los productos.
+
+  6. Menú del día
+     - Actualizar el menú del mediodía y su precio (hoy: plato a elección +
+       limonada + café) cada vez que cambie.
+
+  7. Notas y avisos
+     - Editar el texto destacado de cada sección (promos, aclaraciones,
+       "consultá por opciones sin TACC", etc.).
+
+  8. Datos del local
+     - Cambiar el número de WhatsApp, el Instagram, la dirección y los
+       horarios sin tocar la página.
+
+
+-----------------------------------------------------------------------
+3. EN RESUMEN
+-----------------------------------------------------------------------
+
+  - Toda tu carta online, linda y fácil de leer desde el celular.
+  - Tus clientes te escriben, te siguen, llegan y te dejan reseñas desde la
+    misma página.
+  - Vos controlás precios, productos y agotados desde tu propio panel, y los
+    cambios se ven al instante.
+  - Sin apps, sin reimprimir cartas cada vez que cambia un precio.
