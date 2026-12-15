@@ -1,72 +1,70 @@
 /**
- * Carta de Aforo.
+ * Menu data.
  *
- * Esta es la fuente de datos de toda la carta. Por ahora es un archivo plano:
- * se edita aca y se publica con un commit. Mas adelante, cuando conectemos una
- * base de datos, el renderer va a pedir estos mismos datos a /api/menu y este
- * archivo va a quedar como respaldo si la API no responde.
+ * This file is the single source for the whole menu. Every page is an empty
+ * shell that gets filled from here.
  *
- * Como editar:
- *  - precio: texto libre, ej "$9.000". Dejalo en "" si el plato no lleva precio.
- *  - soldOut: true  -> muestra "Agotado" y apaga el item, la categoria o la seccion.
+ * How to edit:
+ *  - price: free text, e.g. "$9". Leave it as "" for items with no price.
+ *  - soldOut: true  -> shows "Sold out" and dims the item, category or page.
  */
 
 window.DEFAULT_MENU_DATA = {
-  // Tarjetas de la portada (index.html)
+  // Home page cards (index.html)
   cards: [
     {
-      label: "Mediodía",
-      caption: "Menú del día, ensaladas, woks y sorrentinos",
-      href: "mediodia.html",
+      label: "Lunch",
+      caption: "Daily special, salads, bowls and fresh ravioli",
+      href: "lunch.html",
     },
     {
-      label: "Cafetería",
-      caption: "Café de especialidad, panadería y desayunos",
-      href: "cafeteria.html",
+      label: "Café",
+      caption: "Specialty coffee, pastries and breakfast",
+      href: "cafe.html",
     },
     {
-      label: "Tapeo",
-      caption: "Para compartir, a la tarde y a la noche",
-      href: "tapeo.html",
+      label: "Small Plates",
+      caption: "To share, afternoon into night",
+      href: "small-plates.html",
     },
     {
-      label: "Bebidas",
-      caption: "Vermut, cocteles, vinos y sin alcohol",
-      href: "bebidas.html",
+      label: "Drinks",
+      caption: "Beer, cocktails, wine and zero proof",
+      href: "drinks.html",
     },
   ],
 
-  // Tarjetas de la seccion bebidas (bebidas.html)
+  // Drinks section cards (drinks.html)
   beverageCards: [
-    { label: "Vermut y cervezas", href: "bebidas-vermut-cervezas.html" },
-    { label: "Cocteles", href: "bebidas-cocteles.html" },
-    { label: "Cocteles de autor", href: "bebidas-autor.html" },
-    { label: "Vinos", href: "bebidas-vinos.html" },
-    { label: "Destilados", href: "bebidas-destilados.html" },
-    { label: "Sin alcohol", href: "bebidas-sin-alcohol.html" },
+    { label: "Beer & Aperitifs", href: "drinks-beer-aperitifs.html" },
+    { label: "Cocktails", href: "drinks-cocktails.html" },
+    { label: "Signature Cocktails", href: "drinks-signature.html" },
+    { label: "Wine", href: "drinks-wine.html" },
+    { label: "Spirits", href: "drinks-spirits.html" },
+    { label: "Zero Proof", href: "drinks-zero-proof.html" },
   ],
 
   pages: {
-    "mediodia.html": {
-      eyebrow: "Carta",
-      title: "Mediodía",
-      note: "<strong>Menú del mediodía — $16.000.</strong> Plato a elección + limonada + café.",
+    "lunch.html": {
+      eyebrow: "Menu",
+      title: "Lunch",
+      note: "<strong>Lunch special — $18.</strong> Any entrée + fresh lemonade + coffee. Weekdays 11am–3pm.",
       groups: [
         {
-          label: "Ensaladas",
+          label: "Salads",
           categories: [
             {
               items: [
                 {
-                  name: "César",
+                  name: "Caesar",
                   description:
-                    "Mix de hojas verdes, parmesano, dados de pollo, crutones y salsa césar de la casa.",
+                    "Crisp romaine, shaved parmesan, grilled chicken, garlic croutons and our house Caesar dressing.",
                   price: "",
                 },
                 {
-                  name: "Aforo",
+                  name: "House Salad",
                   description:
-                    "Mix de hojas verdes, peras caramelizadas, roquefort, dados de pollo, reducción de dijon con miel y tostón de pan de masa madre.",
+                    "Mixed greens, caramelized pears, blue cheese, grilled chicken, honey-dijon vinaigrette and a sourdough crostini.",
                   price: "",
                 },
               ],
@@ -74,20 +72,18 @@ window.DEFAULT_MENU_DATA = {
           ],
         },
         {
-          label: "Woks",
+          label: "Bowls",
           categories: [
             {
               items: [
                 {
-                  name: "Chow mein",
-                  description:
-                    "Base de fideos, pollo marinado en variedad de especias y verduras salteadas.",
+                  name: "Chow Mein",
+                  description: "Stir-fried noodles, spice-marinated chicken and sautéed vegetables.",
                   price: "",
                 },
                 {
-                  name: "Fan",
-                  description:
-                    "Base de arroz, pollo marinado en variedad de especias y verduras salteadas.",
+                  name: "Fried Rice",
+                  description: "Wok-fried rice, spice-marinated chicken and sautéed vegetables.",
                   price: "",
                 },
               ],
@@ -95,24 +91,24 @@ window.DEFAULT_MENU_DATA = {
           ],
         },
         {
-          label: "Sorrentinos",
+          label: "Fresh Ravioli",
           categories: [
             {
               items: [
                 {
-                  name: "Calabaza y mozzarella",
-                  description: "Con bechamel y salsa huancaina (pimiento amarillo y parmesano).",
+                  name: "Butternut Squash & Mozzarella",
+                  description: "With béchamel and a yellow pepper and parmesan cream.",
                   price: "",
                 },
                 {
-                  name: "Jamón y mozzarella",
-                  description: "Con bechamel y pesto verde (perejil y cilantro).",
+                  name: "Ham & Mozzarella",
+                  description: "With béchamel and a parsley-cilantro pesto.",
                   price: "",
                 },
-                { name: "Ricotta y nuez", description: "", price: "" },
+                { name: "Ricotta & Walnut", description: "With brown butter and sage.", price: "" },
                 {
-                  name: "Vacío y provolone",
-                  description: "Con bechamel y pesto rojo (tomate, pimiento rojo y cebolla).",
+                  name: "Braised Beef & Provolone",
+                  description: "With béchamel and a roasted red pepper and tomato sauce.",
                   price: "",
                 },
               ],
@@ -122,75 +118,75 @@ window.DEFAULT_MENU_DATA = {
       ],
     },
 
-    "cafeteria.html": {
-      eyebrow: "Carta",
-      title: "Cafetería",
-      note: "Leche vegetal <strong>+$1.000</strong> en cualquier café.",
+    "cafe.html": {
+      eyebrow: "Menu",
+      title: "Café",
+      note: "Oat or almond milk <strong>+$0.75</strong> on any drink.",
       groups: [
         {
-          label: "Café",
+          label: "Coffee",
           categories: [
             {
               items: [
-                { name: "Espresso", price: "$4.000" },
-                { name: "Americano", price: "$4.500" },
-                { name: "Cortado", price: "$4.800" },
-                { name: "Latte", price: "$4.600" },
-                { name: "Latte XL 16oz", price: "$6.200" },
-                { name: "Flat white", price: "$4.800" },
-                { name: "Capuccino", price: "$5.000" },
-                { name: "Submarino XL", price: "$6.500" },
-                { name: "Iced latte", price: "$6.500" },
-                { name: "Iced americano", price: "$5.500" },
-                { name: "Espresso tonic", price: "$6.500" },
+                { name: "Espresso", price: "$3.50" },
+                { name: "Americano", price: "$4.00" },
+                { name: "Cortado", price: "$4.50" },
+                { name: "Latte", price: "$5.25" },
+                { name: "Latte XL 16oz", price: "$6.25" },
+                { name: "Flat White", price: "$5.00" },
+                { name: "Cappuccino", price: "$5.00" },
+                { name: "Hot Chocolate XL", price: "$5.75" },
+                { name: "Iced Latte", price: "$5.75" },
+                { name: "Iced Americano", price: "$4.75" },
+                { name: "Espresso Tonic", price: "$6.00" },
               ],
             },
           ],
         },
         {
-          label: "Fríos y jugos",
+          label: "Juices & Cold Drinks",
           categories: [
             {
               items: [
-                { name: "Jugo de naranja", price: "$5.500" },
-                { name: "Limonada menta y jengibre", price: "$5.500" },
-                { name: "Licuado", price: "$6.500" },
+                { name: "Fresh Orange Juice", price: "$5.50" },
+                { name: "Mint-Ginger Lemonade", price: "$5.00" },
+                { name: "Fruit Smoothie", price: "$7.00" },
               ],
             },
           ],
         },
         {
-          label: "Panadería",
+          label: "Bakery",
           categories: [
             {
               items: [
-                { name: "Medialunas", price: "$3.000" },
-                { name: "Mafalda", price: "$4.700" },
-                { name: "Roll de canela", price: "$5.500" },
-                { name: "Pan de chocolate", price: "$5.500" },
-                { name: "Chipa x2", price: "$5.500" },
-                { name: "Cookies", price: "$5.500" },
+                { name: "Butter Croissant", price: "$4.00" },
+                { name: "Almond Croissant", price: "$5.25" },
+                { name: "Cinnamon Roll", price: "$5.00" },
+                { name: "Pain au Chocolat", price: "$4.75" },
+                { name: "Cheese Bread Bites (2)", price: "$4.50" },
+                { name: "Chocolate Chip Cookie", price: "$3.50" },
               ],
             },
           ],
         },
         {
-          label: "Para comer",
+          label: "Breakfast & Bites",
           categories: [
             {
               items: [
                 {
-                  name: "Tostón",
-                  description: "Masa madre con palta y huevo.",
-                  price: "$11.500",
+                  name: "Avocado Toast",
+                  description: "Sourdough, smashed avocado and a soft-cooked egg.",
+                  price: "$12",
                 },
-                { name: "Tostado de jamón y queso", price: "$10.000" },
+                { name: "Grilled Ham & Cheese", price: "$10" },
                 {
-                  name: "Sandwich Aforo",
-                  description: "Queso tybo, jamón crudo, rúcula fresca y cherrys confitados.",
-                  price: "$14.500",
+                  name: "House Sandwich",
+                  description: "Swiss cheese, prosciutto, fresh arugula and roasted cherry tomatoes.",
+                  price: "$14",
                 },
-                { name: "Yogurt griego con granola y miel", price: "$8.000" },
+                { name: "Greek Yogurt with Granola & Honey", price: "$8" },
               ],
             },
           ],
@@ -201,15 +197,15 @@ window.DEFAULT_MENU_DATA = {
             {
               items: [
                 {
-                  name: "Combo Aforo On",
+                  name: "Morning Combo",
                   description:
-                    "Dos tostadas de pan masa madre, huevo, queso crema, mermelada, jamón y queso. Incluye latte, infusión o jugo de naranja.",
-                  price: "$13.000",
+                    "Two slices of sourdough toast, egg, cream cheese, jam, ham and cheese. Comes with a latte, tea or fresh orange juice.",
+                  price: "$15",
                 },
                 {
-                  name: "Pedilo full",
-                  description: "Sumá granola y yogurt griego a tu combo.",
-                  price: "+$2.500",
+                  name: "Make it Full",
+                  description: "Add Greek yogurt and granola to any combo.",
+                  price: "+$3",
                 },
               ],
             },
@@ -218,39 +214,38 @@ window.DEFAULT_MENU_DATA = {
       ],
     },
 
-    "tapeo.html": {
-      eyebrow: "Carta",
-      title: "Tapeo",
-      note: "Preguntá por nuestro <strong>postre del día</strong>.",
+    "small-plates.html": {
+      eyebrow: "Menu",
+      title: "Small Plates",
+      note: "Ask about our <strong>dessert of the day</strong>.",
       groups: [
         {
-          label: "Para compartir",
+          label: "To Share",
           categories: [
             {
               items: [
                 {
-                  name: "Tabla",
-                  description:
-                    "Selección de quesos artesanales y fiambres con pan de masa madre.",
-                  price: "$26.000",
+                  name: "Cheese & Charcuterie Board",
+                  description: "A selection of artisan cheeses and cured meats with sourdough.",
+                  price: "$26",
                 },
                 {
-                  name: "Trilogía de bruschetta",
+                  name: "Bruschetta Trio",
                   description:
-                    "I. Pan de masa madre, crema azul, jamón crudo, nuez y miel. II. Pan de masa madre, babaganush, brotes y semillas de chía. III. Pan de masa madre, stracciatella, cherry confitado y albahaca.",
-                  price: "$16.000",
+                    "I. Blue cheese, prosciutto, walnuts and honey. II. Baba ghanoush, sprouts and chia seeds. III. Stracciatella, roasted cherry tomato and basil. All on sourdough.",
+                  price: "$16",
                 },
                 {
-                  name: "Brócoli al pesto con masa madre",
+                  name: "Pesto Broccoli",
                   description:
-                    "Brócoli, pesto, ajo, jengibre, verdeo, pimiento, almendras, parmesano, oliva y limón junto a ensalada fresca.",
-                  price: "$13.500",
+                    "Charred broccoli, pesto, garlic, ginger, scallions, peppers, almonds, parmesan, olive oil and lemon, with a side salad and sourdough.",
+                  price: "$14",
                 },
                 {
-                  name: "Taquitos veggie",
+                  name: "Veggie Taquitos",
                   description:
-                    "Base de crema de tomate, cuatro taquitos de berenjena rellenos de ricota y verdeo con terminación de parmesano gratinado.",
-                  price: "$13.900",
+                    "Four eggplant taquitos filled with ricotta and scallions, over a tomato cream with melted parmesan.",
+                  price: "$14",
                 },
               ],
             },
@@ -262,43 +257,43 @@ window.DEFAULT_MENU_DATA = {
             {
               items: [
                 {
-                  name: "De verdura",
-                  description: "Acelga, cebolla, hongos, queso mozzarella y nuez.",
-                  price: "$4.500",
+                  name: "Spinach & Mushroom",
+                  description: "Chard, onion, mushrooms, mozzarella and walnuts.",
+                  price: "$5",
                 },
                 {
-                  name: "De carne",
-                  description: "Bife de chorizo, cebolla, huevo, aceitunas y verdeo.",
-                  price: "$5.000",
+                  name: "Beef",
+                  description: "Hand-cut steak, onion, egg, olives and scallions.",
+                  price: "$5.50",
                 },
               ],
             },
           ],
         },
         {
-          label: "Sandwich",
+          label: "Sandwiches",
           categories: [
             {
               items: [
                 {
-                  name: "Sandwich de bife",
+                  name: "Steak Sandwich",
                   description:
-                    "Pan ciabatta, bife de chorizo, queso parmesano, tomate cherry confitado y cebolla caramelizada.",
-                  price: "$21.000",
+                    "Ciabatta, grilled strip steak, parmesan, roasted cherry tomatoes and caramelized onions.",
+                  price: "$19",
                 },
               ],
             },
           ],
         },
         {
-          label: "Postres",
+          label: "Dessert",
           categories: [
             {
               items: [
                 {
-                  name: "Postre del día",
-                  description: "Consultanos cuál estamos haciendo hoy.",
-                  price: "$8.000",
+                  name: "Dessert of the Day",
+                  description: "Ask us what we're making today.",
+                  price: "$9",
                 },
               ],
             },
@@ -307,58 +302,32 @@ window.DEFAULT_MENU_DATA = {
       ],
     },
 
-    "bebidas-vermut-cervezas.html": {
-      eyebrow: "Bebidas",
-      title: "Vermut y cervezas",
+    "drinks-beer-aperitifs.html": {
+      eyebrow: "Drinks",
+      title: "Beer & Aperitifs",
       groups: [
         {
-          label: "Vermut",
+          label: "Aperitifs",
           categories: [
             {
               items: [
-                { name: "Lunfa", price: "$8.500" },
-                { name: "Ajenjo Rosso", price: "$6.000" },
-                { name: "Cinzano", price: "$6.000" },
-                { name: "Carpano", price: "$6.000" },
+                { name: "Sweet Vermouth on the Rocks", price: "$9" },
+                { name: "Dry Vermouth & Soda", price: "$9" },
+                { name: "Campari & Soda", price: "$10" },
+                { name: "Lillet Blanc", price: "$10" },
               ],
             },
           ],
         },
         {
-          label: "Cerveza",
+          label: "Beer",
           categories: [
             {
               items: [
-                { name: "Stella", price: "$6.000" },
-                { name: "Corona", price: "$6.000" },
-              ],
-            },
-          ],
-        },
-      ],
-    },
-
-    "bebidas-cocteles.html": {
-      eyebrow: "Bebidas",
-      title: "Cocteles",
-      groups: [
-        {
-          label: "Clásicos",
-          categories: [
-            {
-              items: [
-                { name: "Gin tonic", price: "$9.000" },
-                { name: "Fernet con coca", price: "$9.000" },
-                { name: "Penicillin", price: "$10.000" },
-                { name: "Aperol", price: "$9.000" },
-                { name: "Cynar julep", price: "$8.500" },
-                { name: "Negroni", price: "$9.500" },
-                { name: "Mojito", price: "$9.000" },
-                { name: "Espresso martini", price: "$8.500" },
-                { name: "Cuba libre", price: "$8.500" },
-                { name: "Old fashioned", price: "$9.500" },
-                { name: "Caipirinha", price: "$8.500" },
-                { name: "Shot de tequila", price: "$5.000" },
+                { name: "Local IPA (draft)", price: "$8" },
+                { name: "Pilsner (draft)", price: "$7" },
+                { name: "Stella Artois", price: "$7" },
+                { name: "Corona", price: "$7" },
               ],
             },
           ],
@@ -366,27 +335,54 @@ window.DEFAULT_MENU_DATA = {
       ],
     },
 
-    "bebidas-autor.html": {
-      eyebrow: "Bebidas",
-      title: "Cocteles de autor",
-      note: "Nuestras maceraciones de la casa. Se preparan al momento.",
+    "drinks-cocktails.html": {
+      eyebrow: "Drinks",
+      title: "Cocktails",
       groups: [
         {
-          label: "De la casa",
+          label: "Classics",
+          categories: [
+            {
+              items: [
+                { name: "Gin & Tonic", price: "$13" },
+                { name: "Margarita", price: "$13" },
+                { name: "Penicillin", price: "$15" },
+                { name: "Aperol Spritz", price: "$13" },
+                { name: "Moscow Mule", price: "$13" },
+                { name: "Negroni", price: "$14" },
+                { name: "Mojito", price: "$13" },
+                { name: "Espresso Martini", price: "$15" },
+                { name: "Paloma", price: "$13" },
+                { name: "Old Fashioned", price: "$15" },
+                { name: "Caipirinha", price: "$13" },
+                { name: "Tequila Shot", price: "$8" },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+
+    "drinks-signature.html": {
+      eyebrow: "Drinks",
+      title: "Signature Cocktails",
+      note: "Made with our own house infusions. Mixed to order.",
+      groups: [
+        {
+          label: "House Creations",
           categories: [
             {
               items: [
                 {
                   name: "Peach Bloom",
-                  description:
-                    "Gin macerado en té negro orgánico Fractal, láminas de remolacha, romero y lemongrass.",
-                  price: "$10.000",
+                  description: "Black tea–infused gin, beet, rosemary and lemongrass.",
+                  price: "$16",
                 },
                 {
                   name: "Elysium",
                   description:
-                    "Gin macerado en hibiscus y lavanda, jugo de arándanos, jugo de limón, almíbar simple y aquafaba.",
-                  price: "$10.000",
+                    "Hibiscus and lavender–infused gin, cranberry, fresh lemon, simple syrup and aquafaba.",
+                  price: "$16",
                 },
               ],
             },
@@ -395,123 +391,54 @@ window.DEFAULT_MENU_DATA = {
       ],
     },
 
-    "bebidas-vinos.html": {
-      eyebrow: "Bebidas",
-      title: "Vinos",
-      note: "También servimos <strong>vino por copa — $8.000</strong>.",
+    "drinks-wine.html": {
+      eyebrow: "Drinks",
+      title: "Wine",
+      note: "Most of our wines are also available <strong>by the glass — $12</strong>.",
       groups: [
         {
-          label: "Tintos",
+          label: "Red",
           categories: [
             {
               items: [
-                {
-                  name: "Amalaya — Malbec",
-                  description: "Valle Calchaquí, Salta.",
-                  price: "$31.000",
-                },
-                {
-                  name: "Ambrosia — Malbec",
-                  description: "Gualtallary, Mendoza.",
-                  price: "$29.000",
-                },
-                {
-                  name: "Ambrosia — Cabernet Sauvignon",
-                  description: "Gualtallary, Mendoza.",
-                  price: "$29.000",
-                },
-                {
-                  name: "Callejón de las Brujas — Bonarda",
-                  description: "Lunlunta, Mendoza.",
-                  price: "$33.000",
-                },
-                {
-                  name: "Fin del Mundo Reserva — Pinot Noir",
-                  description: "San Patricio del Chañar, Neuquén.",
-                  price: "$31.000",
-                },
+                { name: "Cabernet Sauvignon", description: "Napa Valley, California.", price: "$58" },
+                { name: "Pinot Noir", description: "Willamette Valley, Oregon.", price: "$54" },
+                { name: "Malbec", description: "Mendoza, Argentina.", price: "$44" },
+                { name: "Zinfandel", description: "Sonoma County, California.", price: "$48" },
+                { name: "Red Blend", description: "Paso Robles, California.", price: "$46" },
               ],
             },
           ],
         },
         {
-          label: "Blancos",
+          label: "White",
           categories: [
             {
               items: [
-                {
-                  name: "Altar Uco — Blanco blend",
-                  description: "Gualtallary, Tupungato, Mendoza.",
-                  price: "$31.000",
-                },
-                {
-                  name: "Andillian — Sauvignon Blanc",
-                  description: "Los Chacayes, Mendoza.",
-                  price: "$28.000",
-                },
-                {
-                  name: "Ojo de Agua — Torrontés",
-                  description: "Famatina, La Rioja.",
-                  price: "$26.000",
-                },
+                { name: "Chardonnay", description: "Sonoma Coast, California.", price: "$50" },
+                { name: "Sauvignon Blanc", description: "Napa Valley, California.", price: "$46" },
+                { name: "Riesling", description: "Finger Lakes, New York.", price: "$42" },
               ],
             },
           ],
         },
         {
-          label: "Rosados",
+          label: "Rosé & Sparkling",
           categories: [
             {
               items: [
-                {
-                  name: "Jardin Echante — Malbec",
-                  description: "Tupungato, Gualtallary, Mendoza.",
-                  price: "$35.000",
-                },
+                { name: "Dry Rosé", description: "Provence, France.", price: "$48" },
+                { name: "Prosecco", description: "Veneto, Italy.", price: "$44" },
               ],
             },
           ],
         },
         {
-          label: "Por copa",
-          categories: [
-            {
-              items: [{ name: "Vino por copa", description: "Consultanos la etiqueta del día.", price: "$8.000" }],
-            },
-          ],
-        },
-      ],
-    },
-
-    "bebidas-destilados.html": {
-      eyebrow: "Bebidas",
-      title: "Destilados",
-      groups: [
-        {
-          label: "Whisky americano",
-          categories: [{ items: [{ name: "Jack Daniel's", price: "$18.000" }] }],
-        },
-        {
-          label: "Whisky escocés",
+          label: "By the Glass",
           categories: [
             {
               items: [
-                { name: "Johnnie Walker Red", price: "$12.500" },
-                { name: "Johnnie Walker Black", price: "$16.000" },
-                { name: "Johnnie Walker Double Black", price: "$23.000" },
-                { name: "Monkey Shoulder", price: "$14.000" },
-                { name: "Chivas 12", price: "$12.500" },
-              ],
-            },
-          ],
-        },
-        {
-          label: "Whisky irlandés",
-          categories: [
-            {
-              items: [
-                { name: "Jameson", price: "$12.500" },
-                { name: "Jameson Black Barrel", price: "$18.000" },
+                { name: "Wine by the Glass", description: "Ask about today's pours.", price: "$12" },
               ],
             },
           ],
@@ -519,22 +446,72 @@ window.DEFAULT_MENU_DATA = {
       ],
     },
 
-    "bebidas-sin-alcohol.html": {
-      eyebrow: "Bebidas",
-      title: "Sin alcohol",
+    "drinks-spirits.html": {
+      eyebrow: "Drinks",
+      title: "Spirits",
+      note: "Served neat or on the rocks. 2 oz pour.",
       groups: [
         {
-          label: "Para refrescar",
+          label: "American Whiskey",
           categories: [
             {
               items: [
-                { name: "Agua", price: "$3.000" },
-                { name: "Coca-Cola", price: "$4.000" },
-                { name: "Sprite", price: "$4.000" },
-                { name: "Fanta", price: "$4.000" },
-                { name: "Cerveza 0.0", price: "$6.000" },
-                { name: "Limonada menta y jengibre", price: "$5.500" },
-                { name: "Jugo de naranja", price: "$5.500" },
+                { name: "Jack Daniel's", price: "$11" },
+                { name: "Maker's Mark", price: "$12" },
+                { name: "Woodford Reserve", price: "$14" },
+                { name: "Bulleit Rye", price: "$13" },
+              ],
+            },
+          ],
+        },
+        {
+          label: "Scotch",
+          categories: [
+            {
+              items: [
+                { name: "Johnnie Walker Black", price: "$14" },
+                { name: "Monkey Shoulder", price: "$13" },
+                { name: "Chivas Regal 12", price: "$14" },
+                { name: "The Glenlivet 12", price: "$16" },
+              ],
+            },
+          ],
+        },
+        {
+          label: "Irish Whiskey",
+          categories: [
+            {
+              items: [
+                { name: "Jameson", price: "$11" },
+                { name: "Jameson Black Barrel", price: "$14" },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+
+    "drinks-zero-proof.html": {
+      eyebrow: "Drinks",
+      title: "Zero Proof",
+      groups: [
+        {
+          label: "Refreshers",
+          categories: [
+            {
+              items: [
+                { name: "Sparkling Water", price: "$3.50" },
+                { name: "Coca-Cola", price: "$3.50" },
+                { name: "Sprite", price: "$3.50" },
+                { name: "Ginger Ale", price: "$3.50" },
+                { name: "Non-Alcoholic Beer", price: "$6" },
+                { name: "Mint-Ginger Lemonade", price: "$5" },
+                { name: "Fresh Orange Juice", price: "$5.50" },
+                {
+                  name: "Garden Spritz",
+                  description: "Cucumber, mint, lime and tonic.",
+                  price: "$8",
+                },
               ],
             },
           ],

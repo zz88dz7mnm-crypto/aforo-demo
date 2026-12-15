@@ -1,56 +1,37 @@
-# Aforo — carta digital
+# Digital menu — US sample
 
-Sitio estático (HTML + CSS + JS, sin build) con la carta de Aforo, listo para
-deployar en Vercel.
+Static site (HTML + CSS + JS, no build step): a sample digital menu for a
+café & bar, in English with US pricing. Brand ("Juniper"), WhatsApp number
+(0000000), Instagram handle, address and map are placeholders, so it can be
+shown to prospects as a model.
 
-## Deploy en Vercel
+## Deploy on Vercel
 
-1. Importar el repo en Vercel.
-2. Framework preset: **Other**. Sin build command, output directory: la raíz.
-3. Deploy. Cada push a la rama publica una versión nueva.
+Framework preset **Other**, no build command, output directory = repo root.
+`README.md` and `presentacion-cliente.txt` are excluded via `.vercelignore`.
 
-## Estructura
+## Structure
 
 ```
-index.html                    portada (hero + secciones + WhatsApp, IG, mapa, reseñas)
-mediodia.html                 menú del mediodía
-cafeteria.html                café, panadería y desayunos
-tapeo.html                    para compartir
-bebidas.html                  selector de subsecciones de bebidas
-bebidas-*.html                vermut y cervezas, cocteles, autor, vinos, destilados, sin alcohol
-styles.css                    todos los estilos
-assets/menu-data.js           ← TODA la carta (precios, descripciones, agotados)
-assets/menu-renderer.js       arma las páginas a partir de esos datos
-assets/reveal.js              anima tarjetas, categorías e ítems al entrar en pantalla
-assets/brand/                 logo (versión blanca, oscura y el círculo original)
-assets/portadas/              fotos del local
+index.html                 home (hero, sections, WhatsApp, Instagram, sample map, reviews)
+lunch.html                 lunch special
+cafe.html                  coffee, bakery and breakfast
+small-plates.html          plates to share
+drinks.html                drinks section picker
+drinks-*.html              beer & aperitifs, cocktails, signature, wine, spirits, zero proof
+styles.css                 all styles
+assets/menu-data.js        ← the whole menu (prices, descriptions, sold out)
+assets/menu-renderer.js    renders pages from that data
+assets/reveal.js           reveal-on-scroll animation
+assets/brand/              placeholder logo mark (SVG)
+assets/art/                hero and strip illustrations (SVG)
 ```
 
-## Cómo editar la carta
+## Editing the menu
 
-Todo vive en `assets/menu-data.js`. Las páginas HTML son cascarones: el
-contenido se dibuja desde ahí.
+Everything lives in `assets/menu-data.js`:
 
-- **Cambiar un precio**: buscá el ítem y editá `price`. Es texto libre (`"$9.000"`).
-- **Agregar un ítem**: sumá un objeto `{ name, description, price }` al grupo.
-- **Marcar algo agotado**: `soldOut: true` en el ítem, la categoría o la página
-  entera. Se muestra atenuado y con el cartel "Agotado".
-- **Ítem sin precio** (por ejemplo los platos del menú del mediodía): `price: ""`.
-
-Después: commit y push. Vercel republica solo.
-
-## Datos de contacto
-
-Están escritos en los HTML (WhatsApp, Instagram, Google Maps y el link de
-reseñas de Google). Si cambia alguno, se reemplaza en todas las páginas.
-
-Pendiente de completar con datos reales: **dirección exacta y horarios** del
-local (hoy el footer dice "Córdoba, Argentina" y remite a WhatsApp, y el mapa
-busca "Aforo Refugio, Córdoba").
-
-## Más adelante: base de datos
-
-El renderer ya está preparado para dejar de depender del archivo plano: cuando
-exista un endpoint `/api/menu`, alcanza con definir `window.AFORO_API = true`
-antes de cargar `menu-renderer.js`. Va a pedir los datos a la API y usar
-`menu-data.js` solo como respaldo si la API falla.
+- **Price**: edit `price` (free text, e.g. `"$9"`).
+- **Add an item**: add `{ name, description, price }` to a group.
+- **Sold out**: `soldOut: true` on an item, category or whole page.
+- **No price** (e.g. dishes included in the lunch special): `price: ""`.

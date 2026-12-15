@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="0%" r="100%">
+      <stop offset="0" stop-color="#ffcf8a" stop-opacity=".55"/>
+      <stop offset=".35" stop-color="#d9833f" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#d9833f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a1d14"/>
+      <stop offset=".6" stop-color="#1b140f"/>
+      <stop offset="1" stop-color="#120d0a"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b2a1e"/>
+      <stop offset="1" stop-color="#1e1610"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <!-- back wall shelves -->
+  <g stroke="#3a2a1d" stroke-width="6" opacity=".7">
+    <line x1="80" y1="560" x2="1120" y2="560"/>
+    <line x1="80" y1="660" x2="1120" y2="660"/>
+  </g>
+  <g fill="#4a3322" opacity=".55">
+    <rect x="140" y="500" width="22" height="60" rx="6"/><rect x="175" y="485" width="18" height="75" rx="6"/>
+    <rect x="205" y="510" width="26" height="50" rx="6"/><rect x="900" y="495" width="20" height="65" rx="6"/>
+    <rect x="932" y="480" width="16" height="80" rx="6"/><rect x="960" y="505" width="24" height="55" rx="6"/>
+    <rect x="1000" y="490" width="18" height="70" rx="6"/><rect x="250" y="605" width="20" height="55" rx="6"/>
+    <rect x="280" y="595" width="16" height="65" rx="6"/><rect x="860" y="600" width="22" height="60" rx="6"/>
+  </g>
+  <!-- bar counter -->
+  <rect x="0" y="740" width="1200" height="160" fill="#140e0a"/>
+  <rect x="0" y="732" width="1200" height="12" fill="#5a3b24" opacity=".8"/>
+  <!-- pendant lamps -->
+  <g>
+    <g transform="translate(480 0)">
+      <ellipse cx="0" cy="420" rx="260" ry="200" fill="url(#glow)" filter="url(#blur)"/>
+      <line x1="0" y1="0" x2="0" y2="250" stroke="#0e0a07" stroke-width="3"/>
+      <path d="M-95 330 Q0 230 95 330 Z" fill="url(#shade)"/>
+      <ellipse cx="0" cy="330" rx="95" ry="10" fill="#ffd9a0"/>
+    </g>
+    <g transform="translate(720 0)">
+      <ellipse cx="0" cy="420" rx="260" ry="200" fill="url(#glow)" filter="url(#blur)"/>
+      <line x1="0" y1="0" x2="0" y2="250" stroke="#0e0a07" stroke-width="3"/>
+      <path d="M-95 330 Q0 230 95 330 Z" fill="url(#shade)"/>
+      <ellipse cx="0" cy="330" rx="95" ry="10" fill="#ffd9a0"/>
+    </g>
+  </g>
+  <!-- cups on counter -->
+  <g fill="#e9dccb" opacity=".85">
+    <path d="M560 708h46l-5 26h-36z"/><path d="M606 714c12 0 12 14 0 14" fill="none" stroke="#e9dccb" stroke-width="4"/>
+    <path d="M650 690h18l-2 44h-14z" opacity=".6"/>
+  </g>
+</svg>

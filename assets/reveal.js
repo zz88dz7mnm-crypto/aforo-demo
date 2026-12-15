@@ -1,11 +1,11 @@
 /**
- * Reveal-on-scroll para la carta de Aforo.
+ * Reveal-on-scroll for the menu.
  *
- * Vainilla, sin dependencias. Observa tarjetas, categorías, ítems y bloques
- * a medida que entran en pantalla y les agrega la clase "is-visible".
- * Respeta prefers-reduced-motion (no observa nada, todo queda visible).
- * Un MutationObserver cubre el contenido que assets/menu-renderer.js arma
- * de forma asíncrona, así no importa el orden en que carguen los scripts.
+ * Vanilla, no dependencies. Watches cards, categories, items and blocks as
+ * they enter the viewport and adds the "is-visible" class. Respects
+ * prefers-reduced-motion (nothing is observed, everything stays visible).
+ * A MutationObserver covers content that assets/menu-renderer.js renders
+ * asynchronously, so script load order doesn't matter.
  */
 (function () {
   const SELECTOR =
