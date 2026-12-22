@@ -3,7 +3,7 @@
 const { sendJson, requireSession } = require("./_lib/helpers");
 
 module.exports = async (req, res) => {
-  if (req.method !== "GET") return sendJson(res, 405, { error: "Method not allowed" });
+  if (req.method !== "GET") return sendJson(res, 405, { error: "Método no permitido" });
   const auth = await requireSession(req);
   if (!auth) return sendJson(res, 200, { authenticated: false });
   return sendJson(res, 200, {

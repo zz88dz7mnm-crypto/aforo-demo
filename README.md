@@ -1,57 +1,57 @@
-# Digital menu — US sample
+# Carta digital de Aforo — demo
 
-Static site (HTML + CSS + JS, no build step): Aforo's digital menu in English
-with US pricing, to show prospects as a model. WhatsApp (0000000), Instagram,
-Google Maps, the review button and the address are placeholders that point to
-no real account, number or location.
+Sitio estático (HTML + CSS + JS, sin compilación): la carta digital de Aforo en
+español, con precios de ejemplo en dólares, para mostrar como modelo a posibles
+clientes. El WhatsApp (0000000), Instagram, Google Maps, el botón de reseñas y
+la dirección son de ejemplo: no apuntan a ninguna cuenta, número ni lugar real.
 
-## Run it locally (menu + admin panel)
+## Usarla en tu computadora (carta + panel)
 
 ```bash
 node server.js
 ```
 
-Open http://localhost:3000 for the menu and http://localhost:3000/admin.html
-for the admin panel (user `aforo`, password `admin`). Without a `.env`, data is
-kept in `.local-data/db.json`.
+Abrí http://localhost:3000 para ver la carta y http://localhost:3000/admin.html
+para el panel (usuario `aforo`, contraseña `admin`). Sin un `.env`, los datos
+se guardan en `.local-data/db.json`.
 
-## Admin panel online (Supabase + Vercel)
+## Panel de administración online (Supabase + Vercel)
 
-1. In Supabase → SQL Editor, run `supabase-setup.sql`.
-2. Copy `.env.example` to `.env` with `SUPABASE_URL` and `SUPABASE_SERVICE_KEY`,
-   then `npm install` and `npm run seed` (creates user `aforo` / `admin`).
-3. In Vercel → Environment Variables, add the same two variables and redeploy.
+1. En Supabase → SQL Editor, ejecutá `supabase-setup.sql`.
+2. Copiá `.env.example` como `.env` con `SUPABASE_URL` y `SUPABASE_SERVICE_KEY`,
+   y después corré `npm install` y `npm run seed` (crea el usuario `aforo` / `admin`).
+3. En Vercel → Environment Variables, agregá las mismas dos variables y volvé a publicar.
 
-Without those variables the public menu still works (it falls back to
-`assets/menu-data.js`), but the admin panel cannot sign in.
+Sin esas variables la carta pública funciona igual (usa `assets/menu-data.js`),
+pero no se puede ingresar al panel.
 
-## Deploy on Vercel
+## Publicar en Vercel
 
-Framework preset **Other**, no build command, output directory = repo root.
-`README.md` and `presentacion-cliente.txt` are excluded via `.vercelignore`.
+Framework preset **Other**, sin build command, output directory = raíz del repo.
+`README.md` y `presentacion-cliente.txt` están excluidos en `.vercelignore`.
 
-## Structure
+## Estructura
 
 ```
-index.html                 home (hero, sections, WhatsApp, Instagram, sample map, reviews)
-lunch.html                 lunch special
-cafe.html                  coffee, bakery and breakfast
-tapas.html                 plates to share
-drinks.html                drinks section picker
-drinks-*.html              vermouth & beer, cocktails, signature, wine, spirits, zero proof
-styles.css                 all styles
-assets/menu-data.js        ← the whole menu (prices, descriptions, sold out)
-assets/menu-renderer.js    renders pages from that data
-assets/reveal.js           reveal-on-scroll animation
+index.html                 portada (hero, secciones, WhatsApp, Instagram, mapa de ejemplo, reseñas)
+lunch.html                 mediodía
+cafe.html                  cafetería, panadería y desayunos
+tapas.html                 tapeo para compartir
+drinks.html                selector de bebidas
+drinks-*.html              vermut y cervezas, cócteles, de autor, vinos, destilados, sin alcohol
+styles.css                 todos los estilos
+assets/menu-data.js        ← toda la carta (precios, descripciones, agotados)
+assets/menu-renderer.js    arma las páginas con esos datos
+assets/reveal.js           animación de aparición al deslizar
 assets/brand/              logo
-assets/portadas/           photos
+assets/portadas/           fotos
 ```
 
-## Editing the menu
+## Editar la carta
 
-Everything lives in `assets/menu-data.js`:
+Todo está en `assets/menu-data.js`:
 
-- **Price**: edit `price` (free text, e.g. `"$9"`).
-- **Add an item**: add `{ name, description, price }` to a group.
-- **Sold out**: `soldOut: true` on an item, category or whole page.
-- **No price** (e.g. dishes included in the lunch special): `price: ""`.
+- **Precio**: editá `price` (texto libre, por ejemplo `"$9"`).
+- **Agregar un producto**: sumá `{ name, description, price }` a un grupo.
+- **Agotado**: `soldOut: true` en un producto, una categoría o una página entera.
+- **Sin precio** (por ejemplo, los platos del menú del mediodía): `price: ""`.

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Menu admin | Aforo</title>
+    <title>Administración de la carta | Aforo</title>
     <link rel="icon" type="image/png" href="assets/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,17 +17,17 @@
       <form class="admin-login__card" id="admin-login-form">
         <img class="admin-login__mark" src="assets/brand/aforo-mark-dark.png" alt="Aforo" />
         <p class="admin-kicker">Aforo</p>
-        <h1>Admin</h1>
+        <h1>Administración</h1>
         <label>
-          Username
+          Usuario
           <input id="admin-user" type="text" autocomplete="username" />
         </label>
         <label>
-          Password
+          Contraseña
           <input id="admin-pass" type="password" autocomplete="current-password" />
         </label>
-        <p class="admin-login__error" id="admin-login-error" hidden>Wrong username or password.</p>
-        <button class="admin-button" type="submit">Sign in</button>
+        <p class="admin-login__error" id="admin-login-error" hidden>Usuario o contraseña incorrectos.</p>
+        <button class="admin-button" type="submit">Ingresar</button>
       </form>
     </section>
 
@@ -35,18 +35,18 @@
       <form class="admin-login__card" id="admin-password-form">
         <img class="admin-login__mark" src="assets/brand/aforo-mark-dark.png" alt="Aforo" />
         <p class="admin-kicker">Aforo</p>
-        <h1>Change your password</h1>
-        <p class="admin-login__hint">First time signing in: choose a new password of at least 10 characters to continue.</p>
+        <h1>Cambiá tu contraseña</h1>
+        <p class="admin-login__hint">Es tu primer ingreso: elegí una contraseña nueva de al menos 10 caracteres para continuar.</p>
         <label>
-          Current password
+          Contraseña actual
           <input id="admin-current-pass" type="password" autocomplete="current-password" />
         </label>
         <label>
-          New password
+          Contraseña nueva
           <input id="admin-new-pass" type="password" autocomplete="new-password" />
         </label>
         <p class="admin-login__error" id="admin-password-error" hidden></p>
-        <button class="admin-button" type="submit">Save new password</button>
+        <button class="admin-button" type="submit">Guardar contraseña nueva</button>
       </form>
     </section>
 
@@ -54,45 +54,45 @@
       <header class="admin-header">
         <div>
           <p class="admin-kicker">Aforo</p>
-          <h1>Menu editor</h1>
+          <h1>Editor de la carta</h1>
         </div>
-        <button class="admin-hamburger" id="admin-hamburger" type="button" aria-label="Open menu" aria-expanded="false">
+        <button class="admin-hamburger" id="admin-hamburger" type="button" aria-label="Abrir menú" aria-expanded="false">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="22" height="22">
             <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
           </svg>
         </button>
         <div class="admin-actions">
-          <button class="admin-button admin-button--ghost" type="button" data-action="open-settings">Settings</button>
-          <button class="admin-button admin-button--ghost" type="button" data-action="logout">Sign out</button>
+          <button class="admin-button admin-button--ghost" type="button" data-action="open-settings">Configuración</button>
+          <button class="admin-button admin-button--ghost" type="button" data-action="logout">Cerrar sesión</button>
         </div>
       </header>
 
       <section class="admin-note">
-        <span>Changes are saved to the database and show up on the menu right away.</span>
+        <span>Los cambios se guardan en la base de datos y se ven en la carta al instante.</span>
       </section>
 
-      <div class="admin-toast" id="save-state" aria-live="polite">Ready</div>
+      <div class="admin-toast" id="save-state" aria-live="polite">Listo</div>
 
-      <section class="admin-search" aria-label="Search items">
+      <section class="admin-search" aria-label="Buscar productos">
         <div class="admin-search__box">
           <span aria-hidden="true">⌕</span>
-          <input id="admin-search" type="search" autocomplete="off" placeholder="Search item, section or price..." />
+          <input id="admin-search" type="search" autocomplete="off" placeholder="Buscar producto, sección o precio..." />
         </div>
         <div class="admin-search__results" id="admin-search-results" hidden></div>
       </section>
 
       <div class="admin-layout">
-        <aside class="admin-sidebar" id="admin-sidebar" aria-label="Editable sections">
+        <aside class="admin-sidebar" id="admin-sidebar" aria-label="Secciones editables">
           <div class="admin-sidebar-header">
-            <span class="admin-sidebar-title">Navigation</span>
-            <button class="admin-sidebar-close" id="admin-sidebar-close" type="button" aria-label="Close menu">✕</button>
+            <span class="admin-sidebar-title">Navegación</span>
+            <button class="admin-sidebar-close" id="admin-sidebar-close" type="button" aria-label="Cerrar menú">✕</button>
           </div>
-          <button class="admin-nav is-active" type="button" data-target="cards">Home page</button>
-          <button class="admin-nav" type="button" data-target="beverageCards">Drinks</button>
+          <button class="admin-nav is-active" type="button" data-target="cards">Portada</button>
+          <button class="admin-nav" type="button" data-target="beverageCards">Bebidas</button>
           <div class="admin-nav-group" id="page-nav"></div>
           <div class="admin-nav-mobile-footer">
-            <button class="admin-nav" type="button" data-action="open-settings">Settings</button>
-            <button class="admin-nav admin-nav--logout" type="button" data-action="logout">Sign out</button>
+            <button class="admin-nav" type="button" data-action="open-settings">Configuración</button>
+            <button class="admin-nav admin-nav--logout" type="button" data-action="logout">Cerrar sesión</button>
           </div>
         </aside>
         <div class="admin-backdrop" id="admin-backdrop"></div>
@@ -105,43 +105,43 @@
       <div class="admin-modal__backdrop" data-action="close-settings"></div>
       <div class="admin-modal__card" role="dialog" aria-modal="true" aria-labelledby="admin-settings-title">
         <div class="admin-modal__head">
-          <h2 id="admin-settings-title">Settings</h2>
-          <button class="admin-modal__close" type="button" data-action="close-settings" aria-label="Close">✕</button>
+          <h2 id="admin-settings-title">Configuración</h2>
+          <button class="admin-modal__close" type="button" data-action="close-settings" aria-label="Cerrar">✕</button>
         </div>
 
         <section class="admin-modal__section">
-          <h3>Username</h3>
+          <h3>Usuario</h3>
           <form id="admin-username-form">
             <div class="admin-grid admin-grid--single">
               <div class="admin-field">
-                <label for="admin-new-username">New username</label>
+                <label for="admin-new-username">Usuario nuevo</label>
                 <input id="admin-new-username" type="text" autocomplete="username" />
               </div>
               <div class="admin-field">
-                <label for="admin-username-current-pass">Current password (to confirm)</label>
+                <label for="admin-username-current-pass">Contraseña actual (para confirmar)</label>
                 <input id="admin-username-current-pass" type="password" autocomplete="current-password" />
               </div>
             </div>
             <p class="admin-login__error" id="admin-username-error" hidden></p>
-            <button class="admin-button" type="submit">Save username</button>
+            <button class="admin-button" type="submit">Guardar usuario</button>
           </form>
         </section>
 
         <section class="admin-modal__section">
-          <h3>Password</h3>
+          <h3>Contraseña</h3>
           <form id="admin-password-form-modal">
             <div class="admin-grid admin-grid--single">
               <div class="admin-field">
-                <label for="admin-modal-current-pass">Current password</label>
+                <label for="admin-modal-current-pass">Contraseña actual</label>
                 <input id="admin-modal-current-pass" type="password" autocomplete="current-password" />
               </div>
               <div class="admin-field">
-                <label for="admin-modal-new-pass">New password</label>
+                <label for="admin-modal-new-pass">Contraseña nueva</label>
                 <input id="admin-modal-new-pass" type="password" autocomplete="new-password" />
               </div>
             </div>
             <p class="admin-login__error" id="admin-password-modal-error" hidden></p>
-            <button class="admin-button" type="submit">Save password</button>
+            <button class="admin-button" type="submit">Guardar contraseña</button>
           </form>
         </section>
       </div>

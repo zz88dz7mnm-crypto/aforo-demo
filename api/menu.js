@@ -19,22 +19,22 @@ module.exports = async (req, res) => {
     try {
       return sendJson(res, 200, await store.getMenu());
     } catch (error) {
-      return sendJson(res, 500, { error: "Could not read the menu" });
+      return sendJson(res, 500, { error: "No se pudo leer la carta" });
     }
   }
 
   if (req.method === "PUT") {
     const auth = await requireSession(req);
-    if (!auth) return sendJson(res, 401, { error: "Not signed in" });
+    if (!auth) return sendJson(res, 401, { error: "No iniciaste sesión" });
 
     let body;
     try {
       body = await readJsonBody(req);
     } catch (error) {
-      return sendJson(res, error.code === "PAYLOAD_TOO_LARGE" ? 413 : 400, { error: "Invalid request" });
+      return sendJson(res, error.code === "PAYLOAD_TOO_LARGE" ? 413 : 400, { error: "Solicitud inválida" });
     }
     if (!isPlausibleMenuDoc(body)) {
-      return sendJson(res, 422, { error: "Invalid menu format" });
+      return sendJson(res, 422, { error: "Formato de carta inválido" });
     }
 
     const updatedAt = new Date().toISOString();
@@ -42,10 +42,10 @@ module.exports = async (req, res) => {
     try {
       await store.saveMenu(next, updatedAt);
     } catch (error) {
-      return sendJson(res, 500, { error: "Could not save the menu" });
+      return sendJson(res, 500, { error: "No se pudo guardar la carta" });
     }
     return sendJson(res, 200, { ok: true, updatedAt });
   }
 
-  sendJson(res, 405, { error: "Method not allowed" });
+  sendJson(res, 405, { error: "Método no permitido" });
 };

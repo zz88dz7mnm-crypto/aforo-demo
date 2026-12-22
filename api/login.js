@@ -16,18 +16,18 @@ const {
 } = require("./_lib/helpers");
 
 module.exports = async (req, res) => {
-  if (req.method !== "POST") return sendJson(res, 405, { error: "Method not allowed" });
+  if (req.method !== "POST") return sendJson(res, 405, { error: "Método no permitido" });
 
   const ip = clientIp(req);
   if (isRateLimited(ip)) {
-    return sendJson(res, 429, { error: "Too many attempts. Try again in a few minutes." });
+    return sendJson(res, 429, { error: "Demasiados intentos. Probá de nuevo en unos minutos." });
   }
 
   let body;
   try {
     body = await readJsonBody(req);
   } catch (error) {
-    return sendJson(res, 400, { error: "Invalid request" });
+    return sendJson(res, 400, { error: "Solicitud inválida" });
   }
 
   const username = typeof body.username === "string" ? body.username.trim() : "";
@@ -45,7 +45,7 @@ module.exports = async (req, res) => {
 
   if (!user || !valid) {
     registerFailedAttempt(ip);
-    return sendJson(res, 401, { error: "Wrong username or password" });
+    return sendJson(res, 401, { error: "Usuario o contraseña incorrectos" });
   }
 
   clearAttempts(ip);

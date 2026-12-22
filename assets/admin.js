@@ -102,10 +102,10 @@
     try {
       await persistMenu();
       if (channel) channel.postMessage({ type: "updated" });
-      flashToast(message || "Saved");
+      flashToast(message || "Guardado");
     } catch (error) {
-      console.error("[admin] could not save:", error);
-      flashToast(error.status === 401 ? "Session expired, please sign in again" : "Could not save");
+      console.error("[admin] no se pudo guardar:", error);
+      flashToast(error.status === 401 ? "La sesión venció, volvé a ingresar" : "No se pudo guardar");
       if (error.status === 401) {
         window.setTimeout(() => window.location.reload(), 1200);
       }
@@ -113,7 +113,7 @@
   }
 
   function saveDebounced(message) {
-    flashToast(message || "Saving...");
+    flashToast(message || "Guardando...");
     window.clearTimeout(saveTimer);
     saveTimer = window.setTimeout(() => persistNow(message), 450);
   }
@@ -196,7 +196,7 @@
     handle.type = "button";
     handle.className = "admin-drag-handle";
     handle.draggable = true;
-    handle.setAttribute("aria-label", "Drag to reorder");
+    handle.setAttribute("aria-label", "Arrastrar para reordenar");
     handle.dataset.action = "drag";
     handle.dataset.index = index;
     bindPath(handle, arrayPath);
@@ -208,18 +208,18 @@
     const actions = document.createElement("div");
     actions.className = "admin-row-actions";
 
-    const up = button("Up", "move-up");
+    const up = button("Subir", "move-up");
     bindPath(up, arrayPath);
     up.dataset.index = index;
     actions.appendChild(up);
 
-    const down = button("Down", "move-down");
+    const down = button("Bajar", "move-down");
     bindPath(down, arrayPath);
     down.dataset.index = index;
     actions.appendChild(down);
 
     if (canDelete) {
-      const del = button("Delete", "delete", "admin-icon-button--danger");
+      const del = button("Eliminar", "delete", "admin-icon-button--danger");
       bindPath(del, arrayPath);
       del.dataset.index = index;
       actions.appendChild(del);
@@ -259,9 +259,9 @@
       pageNav.appendChild(node);
     }
 
-    addLabel("Menu sections");
+    addLabel("Secciones de la carta");
     foodFiles.forEach((file) => addPage(file, false));
-    addLabel("Drinks");
+    addLabel("Bebidas");
     beverageFiles.forEach((file) => addPage(file, true));
 
     document.querySelectorAll(".admin-nav").forEach((node) => {
@@ -301,10 +301,10 @@
 
       const grid = document.createElement("div");
       grid.className = "admin-grid admin-grid--single";
-      grid.appendChild(field("Name", [...path, index, "label"], card.label));
-      if ("caption" in card) grid.appendChild(field("Caption", [...path, index, "caption"], card.caption));
+      grid.appendChild(field("Nombre", [...path, index, "label"], card.label));
+      if ("caption" in card) grid.appendChild(field("Bajada", [...path, index, "caption"], card.caption));
       cardNode.appendChild(grid);
-      cardNode.appendChild(check("Mark as sold out", [...path, index, "soldOut"], card.soldOut));
+      cardNode.appendChild(check("Marcar como agotado", [...path, index, "soldOut"], card.soldOut));
       list.appendChild(cardNode);
     });
 
@@ -324,16 +324,16 @@
     const h2 = document.createElement("h2");
     h2.textContent = page.title;
     metaHead.appendChild(h2);
-    metaHead.appendChild(check("Whole section sold out", [...pagePath, "soldOut"], page.soldOut));
+    metaHead.appendChild(check("Toda la sección agotada", [...pagePath, "soldOut"], page.soldOut));
     meta.appendChild(metaHead);
 
     const metaGrid = document.createElement("div");
     metaGrid.className = "admin-grid";
-    metaGrid.appendChild(field("Title", [...pagePath, "title"], page.title));
-    metaGrid.appendChild(field("Label", [...pagePath, "eyebrow"], page.eyebrow));
-    metaGrid.appendChild(field("Top note", [...pagePath, "note"], page.note || "", { textarea: true }));
+    metaGrid.appendChild(field("Título", [...pagePath, "title"], page.title));
+    metaGrid.appendChild(field("Etiqueta", [...pagePath, "eyebrow"], page.eyebrow));
+    metaGrid.appendChild(field("Nota superior", [...pagePath, "note"], page.note || "", { textarea: true }));
     meta.appendChild(metaGrid);
-    meta.appendChild(actionButton("Add category", "add-category"));
+    meta.appendChild(actionButton("Agregar categoría", "add-category"));
     editor.appendChild(meta);
 
     page.groups.forEach((group, groupIndex) => {
@@ -341,7 +341,7 @@
       if (group.label) {
         const groupNode = document.createElement("section");
         groupNode.className = "admin-section";
-        groupNode.appendChild(field("Group", [...groupPath, "label"], group.label));
+        groupNode.appendChild(field("Grupo", [...groupPath, "label"], group.label));
         editor.appendChild(groupNode);
       }
 
@@ -354,20 +354,20 @@
         const categoryHead = document.createElement("div");
         categoryHead.className = "admin-category-head";
         const strong = document.createElement("strong");
-        strong.textContent = category.title || group.label || "Category";
+        strong.textContent = category.title || group.label || "Categoría";
         categoryHead.appendChild(strong);
         categoryHead.appendChild(rowActions([...groupPath, "categories"], categoryIndex, true));
         categoryNode.appendChild(categoryHead);
 
         const categoryGrid = document.createElement("div");
         categoryGrid.className = "admin-grid";
-        categoryGrid.appendChild(field("Category name (optional)", [...categoryPath, "title"], category.title));
-        categoryGrid.appendChild(field("Description", [...categoryPath, "description"], category.description || "", { textarea: true }));
+        categoryGrid.appendChild(field("Nombre de la categoría (opcional)", [...categoryPath, "title"], category.title));
+        categoryGrid.appendChild(field("Descripción", [...categoryPath, "description"], category.description || "", { textarea: true }));
         categoryNode.appendChild(categoryGrid);
-        categoryNode.appendChild(check("Mark category as sold out", [...categoryPath, "soldOut"], category.soldOut));
+        categoryNode.appendChild(check("Marcar categoría como agotada", [...categoryPath, "soldOut"], category.soldOut));
 
         if (!category.items.length) {
-          categoryNode.appendChild(empty("No items in this category yet."));
+          categoryNode.appendChild(empty("Todavía no hay productos en esta categoría."));
         }
 
         category.items.forEach((item, itemIndex) => {
@@ -389,15 +389,15 @@
 
           const itemGrid = document.createElement("div");
           itemGrid.className = "admin-grid";
-          itemGrid.appendChild(field("Item", [...itemPath, "name"], item.name));
-          itemGrid.appendChild(field("Price", [...itemPath, "price"], item.price));
-          itemGrid.appendChild(field("Description", [...itemPath, "description"], item.description || "", { textarea: true }));
+          itemGrid.appendChild(field("Producto", [...itemPath, "name"], item.name));
+          itemGrid.appendChild(field("Precio", [...itemPath, "price"], item.price));
+          itemGrid.appendChild(field("Descripción", [...itemPath, "description"], item.description || "", { textarea: true }));
           itemNode.appendChild(itemGrid);
-          itemNode.appendChild(check("Mark item as sold out", [...itemPath, "soldOut"], item.soldOut));
+          itemNode.appendChild(check("Marcar producto como agotado", [...itemPath, "soldOut"], item.soldOut));
           categoryNode.appendChild(itemNode);
         });
 
-        const add = actionButton("Add item", "add-item");
+        const add = actionButton("Agregar producto", "add-item");
         bindPath(add, [...categoryPath, "items"]);
         categoryNode.appendChild(add);
         editor.appendChild(categoryNode);
@@ -415,9 +415,9 @@
   function render() {
     renderNav();
     if (activeTarget === "cards") {
-      renderCardEditor("Home page", ["cards"]);
+      renderCardEditor("Portada", ["cards"]);
     } else if (activeTarget === "beverageCards") {
-      renderCardEditor("Drinks", ["beverageCards"]);
+      renderCardEditor("Bebidas", ["beverageCards"]);
     } else {
       renderPageEditor(activeTarget.replace("page:", ""));
     }
@@ -456,7 +456,7 @@
     targetGroup.categories = targetGroup.categories || [];
     targetGroup.categories.push({
       id: `seccion-${Date.now()}`,
-      title: "New category",
+      title: "Categoría nueva",
       description: "",
       soldOut: false,
       items: [],
@@ -466,7 +466,7 @@
   function addItem(path) {
     byPath(path).push({
       id: `producto-${Date.now()}`,
-      name: "New item",
+      name: "Producto nuevo",
       description: "",
       price: "$0",
       soldOut: false,
@@ -490,7 +490,7 @@
           const categoryText = normalize(`${page.title} ${group.label || ""} ${category.title} ${category.description || ""}`);
           if (categoryText.includes(needle)) {
             matches.push({
-              type: "Category",
+              type: "Categoría",
               title: category.title || group.label || page.title,
               detail: page.title,
               target: `page:${file}`,
@@ -501,9 +501,9 @@
             const itemText = normalize(`${page.title} ${group.label || ""} ${category.title} ${item.name} ${item.description || ""} ${item.price || ""}`);
             if (itemText.includes(needle)) {
               matches.push({
-                type: "Item",
+                type: "Producto",
                 title: item.name,
-                detail: `${page.title} / ${category.title || group.label || ""} / ${item.price || "no price"}`,
+                detail: `${page.title} / ${category.title || group.label || ""} / ${item.price || "sin precio"}`,
                 target: `page:${file}`,
                 focusId: `edit-${item.id}`,
               });
@@ -523,7 +523,7 @@
     if (!matches.length) {
       const emptyNode = document.createElement("p");
       emptyNode.className = "admin-search__empty";
-      emptyNode.textContent = "No matches found.";
+      emptyNode.textContent = "No se encontraron resultados.";
       searchResults.appendChild(emptyNode);
       return;
     }
@@ -550,9 +550,9 @@
     const path = JSON.parse(target.dataset.bind);
     setByPath(path, target.type === "checkbox" ? target.checked : target.value);
     if (target.type === "checkbox") {
-      saveImmediate("Saved");
+      saveImmediate("Guardado");
     } else {
-      saveDebounced("Saving");
+      saveDebounced("Guardando...");
     }
     renderNav();
   });
@@ -596,7 +596,7 @@
     const dropPath = JSON.parse(target.dataset.dropPath);
     if (JSON.stringify(dragged.path) !== JSON.stringify(dropPath)) return;
     moveTo(dropPath, Number(dragged.index), Number(target.dataset.dropIndex));
-    saveImmediate("Order updated");
+    saveImmediate("Orden actualizado");
     render();
   });
 
@@ -617,26 +617,26 @@
     const action = target.dataset.action;
     if (action === "add-category") {
       addCategory();
-      saveImmediate("Category added");
+      saveImmediate("Categoría agregada");
       render();
       return;
     }
     if (action === "add-item") {
       addItem(JSON.parse(target.dataset.path));
-      saveImmediate("Item added");
+      saveImmediate("Producto agregado");
       render();
       return;
     }
     if (action === "move-up" || action === "move-down") {
       move(JSON.parse(target.dataset.path), Number(target.dataset.index), action === "move-up" ? -1 : 1);
-      saveImmediate("Order updated");
+      saveImmediate("Orden actualizado");
       render();
       return;
     }
     if (action === "delete") {
-      if (!window.confirm("Delete this?")) return;
+      if (!window.confirm("¿Eliminar esto?")) return;
       byPath(JSON.parse(target.dataset.path)).splice(Number(target.dataset.index), 1);
-      saveImmediate("Deleted");
+      saveImmediate("Eliminado");
       render();
       return;
     }
@@ -674,9 +674,9 @@
       const result = await changeUsername(newUsernameInput.value.trim(), usernameCurrentPassInput.value);
       currentUsername = result.username;
       usernameCurrentPassInput.value = "";
-      flashToast("Username updated");
+      flashToast("Usuario actualizado");
     } catch (error) {
-      usernameError.textContent = error.message || "Could not change the username.";
+      usernameError.textContent = error.message || "No se pudo cambiar el usuario.";
       usernameError.hidden = false;
     }
   });
@@ -688,9 +688,9 @@
       await changePassword(modalCurrentPassInput.value, modalNewPassInput.value);
       modalCurrentPassInput.value = "";
       modalNewPassInput.value = "";
-      flashToast("Password updated");
+      flashToast("Contraseña actualizada");
     } catch (error) {
-      passwordModalError.textContent = error.message || "Could not change the password.";
+      passwordModalError.textContent = error.message || "No se pudo cambiar la contraseña.";
       passwordModalError.hidden = false;
     }
   });
@@ -733,7 +733,7 @@
         await loadAndShowApp();
       }
     } catch (error) {
-      loginError.textContent = error.message || "Wrong username or password.";
+      loginError.textContent = error.message || "Usuario o contraseña incorrectos.";
       loginError.hidden = false;
       loginPass.value = "";
       loginPass.focus();
@@ -753,9 +753,9 @@
       } else {
         showScreen("app");
       }
-      flashToast("Password updated");
+      flashToast("Contraseña actualizada");
     } catch (error) {
-      passwordError.textContent = error.message || "Could not change the password.";
+      passwordError.textContent = error.message || "No se pudo cambiar la contraseña.";
       passwordError.hidden = false;
     }
   });
@@ -776,7 +776,7 @@
       }
       await loadAndShowApp();
     } catch (error) {
-      console.error("[admin] could not check the session:", error);
+      console.error("[admin] no se pudo verificar la sesión:", error);
       showScreen("login");
     }
   })();

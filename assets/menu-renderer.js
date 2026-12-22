@@ -74,7 +74,7 @@
       link.appendChild(body);
 
       if (card.soldOut) {
-        link.appendChild(el("em", "sold-out-badge", "Sold out"));
+        link.appendChild(el("em", "sold-out-badge", "Agotado"));
       } else {
         const arrow = el("span", "section-card__arrow");
         arrow.innerHTML = ARROW;
@@ -91,7 +91,7 @@
 
     const line = el("div", "item__line");
     line.appendChild(el("span", "item__name", item.name));
-    const price = soldOut ? "Sold out" : item.price || "";
+    const price = soldOut ? "Agotado" : item.price || "";
     if (price) {
       line.appendChild(el("span", "item__dots"));
       line.appendChild(el("span", "item__price", price));
@@ -109,7 +109,7 @@
       const head = el("div", "category__head");
       if (category.title) head.appendChild(el("h3", "", category.title));
       if (category.description) head.appendChild(el("p", "", category.description));
-      if (category.soldOut) head.appendChild(el("em", "sold-out-badge", "Sold out"));
+      if (category.soldOut) head.appendChild(el("em", "sold-out-badge", "Agotado"));
       article.appendChild(head);
     }
 
@@ -135,7 +135,7 @@
 
     if (page.soldOut) {
       section.appendChild(
-        el("p", "menu-note", "This section is sold out for now.")
+        el("p", "menu-note", "Esta sección está agotada por el momento.")
       );
       return;
     }

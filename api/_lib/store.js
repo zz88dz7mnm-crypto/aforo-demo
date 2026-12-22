@@ -21,7 +21,7 @@ const useSupabase = Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_SER
 
 if (!useSupabase && process.env.VERCEL) {
   throw new Error(
-    "Missing SUPABASE_URL / SUPABASE_SERVICE_KEY. Add them in Vercel: Project Settings -> Environment Variables.",
+    "Faltan SUPABASE_URL / SUPABASE_SERVICE_KEY. Agregalas en Vercel: Project Settings -> Environment Variables.",
   );
 }
 
@@ -49,25 +49,25 @@ function supabaseStore() {
     kind: "supabase",
     async findUserByName(username) {
       const { data, error } = await db.from("admin_users").select("*").eq("username", username).maybeSingle();
-      check(error, "Could not look up the user");
+      check(error, "No se pudo buscar el usuario");
       return data;
     },
     async findUserById(id) {
       const { data, error } = await db.from("admin_users").select("*").eq("id", id).maybeSingle();
-      check(error, "Could not read the user");
+      check(error, "No se pudo leer el usuario");
       return data;
     },
     async updateUser(id, patch) {
       const { error } = await db.from("admin_users").update(patch).eq("id", id);
-      check(error, "Could not update the user");
+      check(error, "No se pudo actualizar el usuario");
     },
     async insertSession(row) {
       const { error } = await db.from("sessions").insert(row);
-      check(error, "Could not create the session");
+      check(error, "No se pudo crear la sesión");
     },
     async findSession(token) {
       const { data, error } = await db.from("sessions").select("*").eq("token", token).maybeSingle();
-      check(error, "Could not read the session");
+      check(error, "No se pudo leer la sesión");
       return data;
     },
     async deleteSession(token) {
@@ -78,12 +78,12 @@ function supabaseStore() {
     },
     async getMenu() {
       const { data, error } = await db.from("menu_state").select("data").eq("id", 1).single();
-      check(error, "Could not read the menu");
+      check(error, "No se pudo leer la carta");
       return data.data;
     },
     async saveMenu(doc, updatedAt) {
       const { error } = await db.from("menu_state").update({ data: doc, updated_at: updatedAt }).eq("id", 1);
-      check(error, "Could not save the menu");
+      check(error, "No se pudo guardar la carta");
     },
   };
 }

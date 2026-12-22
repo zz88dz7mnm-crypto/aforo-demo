@@ -24,7 +24,7 @@ const crypto = require("node:crypto");
 const { createClient } = require("@supabase/supabase-js");
 
 if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_KEY) {
-  console.error("Missing SUPABASE_URL / SUPABASE_SERVICE_KEY. Create a .env file (see .env.example).");
+  console.error("Faltan SUPABASE_URL / SUPABASE_SERVICE_KEY. Creá un archivo .env (ver .env.example).");
   process.exit(1);
 }
 
@@ -47,7 +47,7 @@ async function main() {
 
   if (menuError) {
     throw new Error(
-      `Could not read menu_state (did you run supabase-setup.sql in the Supabase SQL Editor?): ${menuError.message}`,
+      `No se pudo leer menu_state (¿ejecutaste supabase-setup.sql en el SQL Editor de Supabase?): ${menuError.message}`,
     );
   }
 
@@ -59,10 +59,10 @@ async function main() {
     const { error } = await supabase
       .from("menu_state")
       .insert({ id: 1, data: seed, updated_at: seed.updatedAt });
-    if (error) throw new Error(`Could not seed menu_state: ${error.message}`);
-    console.log("[seed] menu loaded from assets/menu-data.js");
+    if (error) throw new Error(`No se pudo cargar menu_state: ${error.message}`);
+    console.log("[seed] carta cargada desde assets/menu-data.js");
   } else {
-    console.log("[seed] menu_state already had data, left as is.");
+    console.log("[seed] menu_state ya tenía datos, no se modificó.");
   }
 
   const { data: userRow, error: userError } = await supabase
@@ -71,7 +71,7 @@ async function main() {
     .limit(1)
     .maybeSingle();
 
-  if (userError) throw new Error(`Could not read admin_users: ${userError.message}`);
+  if (userError) throw new Error(`No se pudo leer admin_users: ${userError.message}`);
 
   if (!userRow) {
     const username = "aforo";
@@ -84,28 +84,28 @@ async function main() {
       must_change_password: false,
       created_at: new Date().toISOString(),
     });
-    if (error) throw new Error(`Could not create the initial admin user: ${error.message}`);
+    if (error) throw new Error(`No se pudo crear el usuario administrador inicial: ${error.message}`);
 
     console.log("");
     console.log("============================================================");
-    console.log(" Admin user created:");
-    console.log(`   username: ${username}`);
-    console.log(`   password: ${password}`);
-    console.log(" Change it as soon as you can in /admin.html -> Settings,");
-    console.log(" especially once the site is public.");
+    console.log(" Usuario administrador creado:");
+    console.log(`   usuario: ${username}`);
+    console.log(`   contraseña: ${password}`);
+    console.log(" Cambiala cuanto antes en /admin.html -> Configuración,");
+    console.log(" sobre todo cuando el sitio sea público.");
     console.log("============================================================");
     console.log("");
   } else {
-    console.log("[seed] admin_users already had a user, left as is.");
+    console.log("[seed] admin_users ya tenía un usuario, no se modificó.");
   }
 }
 
 main()
   .then(() => {
-    console.log("Done.");
+    console.log("Listo.");
     process.exit(0);
   })
   .catch((error) => {
-    console.error("Seed failed:", error.message);
+    console.error("Falló la carga inicial:", error.message);
     process.exit(1);
   });

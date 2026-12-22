@@ -55,7 +55,7 @@ const server = http.createServer(async (req, res) => {
       if (!res.headersSent) {
         res.statusCode = 500;
         res.setHeader("Content-Type", "application/json; charset=utf-8");
-        res.end(JSON.stringify({ error: "Server error" }));
+        res.end(JSON.stringify({ error: "Error del servidor" }));
       }
     }
     return;
@@ -66,13 +66,13 @@ const server = http.createServer(async (req, res) => {
   const file = path.normalize(path.join(ROOT, pathname));
   if (!file.startsWith(ROOT + path.sep) || PRIVATE.some((rule) => rule.test(pathname))) {
     res.statusCode = 404;
-    return res.end("Not found");
+    return res.end("No encontrado");
   }
 
   fs.readFile(file, (error, content) => {
     if (error) {
       res.statusCode = 404;
-      return res.end("Not found");
+      return res.end("No encontrado");
     }
     res.setHeader("Content-Type", TYPES[path.extname(file).toLowerCase()] || "application/octet-stream");
     res.setHeader("Cache-Control", "no-cache");
@@ -83,11 +83,11 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, () => {
   const { store } = require("./api/_lib/store");
   console.log("");
-  console.log(`  Menu:   http://localhost:${PORT}`);
-  console.log(`  Admin:  http://localhost:${PORT}/admin.html`);
-  if (store.kind === "file") console.log('          user "aforo", password "admin" (data in .local-data/db.json)');
-  else console.log("          using Supabase");
+  console.log(`  Carta:  http://localhost:${PORT}`);
+  console.log(`  Panel:  http://localhost:${PORT}/admin.html`);
+  if (store.kind === "file") console.log('          usuario "aforo", contraseña "admin" (datos en .local-data/db.json)');
+  else console.log("          usando Supabase");
   console.log("");
-  console.log("  Press Ctrl+C to stop.");
+  console.log("  Ctrl+C para detenerlo.");
   console.log("");
 });

@@ -4,29 +4,29 @@ window.DEFAULT_MENU_DATA = {
   "cards": [
     {
       "id": "lunch",
-      "label": "Lunch",
-      "caption": "Lunch menu, salads, woks and sorrentinos",
+      "label": "Mediodía",
+      "caption": "Menú del día, ensaladas, woks y sorrentinos",
       "href": "lunch.html",
       "soldOut": false
     },
     {
       "id": "cafe",
-      "label": "Café",
-      "caption": "Specialty coffee, bakery and breakfast",
+      "label": "Cafetería",
+      "caption": "Café de especialidad, panadería y desayunos",
       "href": "cafe.html",
       "soldOut": false
     },
     {
       "id": "tapas",
-      "label": "Tapas",
-      "caption": "To share, in the afternoon and at night",
+      "label": "Tapeo",
+      "caption": "Para compartir, a la tarde y a la noche",
       "href": "tapas.html",
       "soldOut": false
     },
     {
       "id": "drinks",
-      "label": "Drinks",
-      "caption": "Vermouth, cocktails, wine and zero proof",
+      "label": "Bebidas",
+      "caption": "Vermut, cócteles, vinos y sin alcohol",
       "href": "drinks.html",
       "soldOut": false
     }
@@ -34,37 +34,37 @@ window.DEFAULT_MENU_DATA = {
   "beverageCards": [
     {
       "id": "vermouth-and-beer",
-      "label": "Vermouth & Beer",
+      "label": "Vermut y cervezas",
       "href": "drinks-vermouth-beer.html",
       "soldOut": false
     },
     {
       "id": "cocktails",
-      "label": "Cocktails",
+      "label": "Cócteles",
       "href": "drinks-cocktails.html",
       "soldOut": false
     },
     {
       "id": "signature-cocktails",
-      "label": "Signature Cocktails",
+      "label": "Cócteles de autor",
       "href": "drinks-signature.html",
       "soldOut": false
     },
     {
       "id": "wine",
-      "label": "Wine",
+      "label": "Vinos",
       "href": "drinks-wine.html",
       "soldOut": false
     },
     {
       "id": "spirits",
-      "label": "Spirits",
+      "label": "Destilados",
       "href": "drinks-spirits.html",
       "soldOut": false
     },
     {
       "id": "zero-proof",
-      "label": "Zero Proof",
+      "label": "Sin alcohol",
       "href": "drinks-zero-proof.html",
       "soldOut": false
     }
@@ -72,14 +72,14 @@ window.DEFAULT_MENU_DATA = {
   "pages": {
     "lunch.html": {
       "file": "lunch.html",
-      "title": "Lunch",
-      "eyebrow": "Menu",
-      "note": "<strong>Lunch menu — $18.</strong> Dish of your choice + lemonade + coffee.",
+      "title": "Mediodía",
+      "eyebrow": "Carta",
+      "note": "<strong>Menú del mediodía — $18.</strong> Plato a elección + limonada + café.",
       "soldOut": false,
       "groups": [
         {
           "id": "lunch-salads",
-          "label": "Salads",
+          "label": "Ensaladas",
           "categories": [
             {
               "id": "lunch-salads-cat1",
@@ -89,15 +89,15 @@ window.DEFAULT_MENU_DATA = {
               "items": [
                 {
                   "id": "lunch-salads-caesar-1",
-                  "name": "Caesar",
-                  "description": "Mixed greens, parmesan, diced chicken, croutons and our house Caesar dressing.",
+                  "name": "César",
+                  "description": "Mix de hojas verdes, parmesano, dados de pollo, crutones y salsa césar de la casa.",
                   "price": "",
                   "soldOut": false
                 },
                 {
                   "id": "lunch-salads-aforo-2",
                   "name": "Aforo",
-                  "description": "Mixed greens, caramelized pears, blue cheese, diced chicken, honey-dijon reduction and sourdough toast.",
+                  "description": "Mix de hojas verdes, peras caramelizadas, roquefort, dados de pollo, reducción de dijon con miel y tostón de pan de masa madre.",
                   "price": "",
                   "soldOut": false
                 }
@@ -117,15 +117,15 @@ window.DEFAULT_MENU_DATA = {
               "items": [
                 {
                   "id": "lunch-woks-chow-mein-1",
-                  "name": "Chow Mein",
-                  "description": "Noodles, spice-marinated chicken and sautéed vegetables.",
+                  "name": "Chow mein",
+                  "description": "Base de fideos, pollo marinado en variedad de especias y verduras salteadas.",
                   "price": "",
                   "soldOut": false
                 },
                 {
                   "id": "lunch-woks-fan-2",
                   "name": "Fan",
-                  "description": "Rice, spice-marinated chicken and sautéed vegetables.",
+                  "description": "Base de arroz, pollo marinado en variedad de especias y verduras salteadas.",
                   "price": "",
                   "soldOut": false
                 }
@@ -145,29 +145,29 @@ window.DEFAULT_MENU_DATA = {
               "items": [
                 {
                   "id": "lunch-sorrentinos-squash-and-mozzarella-1",
-                  "name": "Squash & Mozzarella",
-                  "description": "With béchamel and huancaína sauce (yellow pepper and parmesan).",
+                  "name": "Calabaza y mozzarella",
+                  "description": "Con bechamel y salsa huancaina (pimiento amarillo y parmesano).",
                   "price": "",
                   "soldOut": false
                 },
                 {
                   "id": "lunch-sorrentinos-ham-and-mozzarella-2",
-                  "name": "Ham & Mozzarella",
-                  "description": "With béchamel and green pesto (parsley and cilantro).",
+                  "name": "Jamón y mozzarella",
+                  "description": "Con bechamel y pesto verde (perejil y cilantro).",
                   "price": "",
                   "soldOut": false
                 },
                 {
                   "id": "lunch-sorrentinos-ricotta-and-walnut-3",
-                  "name": "Ricotta & Walnut",
+                  "name": "Ricotta y nuez",
                   "description": "",
                   "price": "",
                   "soldOut": false
                 },
                 {
                   "id": "lunch-sorrentinos-flank-steak-and-provolone-4",
-                  "name": "Flank Steak & Provolone",
-                  "description": "With béchamel and red pesto (tomato, red pepper and onion).",
+                  "name": "Vacío y provolone",
+                  "description": "Con bechamel y pesto rojo (tomate, pimiento rojo y cebolla).",
                   "price": "",
                   "soldOut": false
                 }
@@ -179,14 +179,14 @@ window.DEFAULT_MENU_DATA = {
     },
     "cafe.html": {
       "file": "cafe.html",
-      "title": "Café",
-      "eyebrow": "Menu",
-      "note": "Plant-based milk <strong>+$0.75</strong> on any coffee.",
+      "title": "Cafetería",
+      "eyebrow": "Carta",
+      "note": "Leche vegetal <strong>+$0.75</strong> en cualquier café.",
       "soldOut": false,
       "groups": [
         {
           "id": "cafe-coffee",
-          "label": "Coffee",
+          "label": "Café",
           "categories": [
             {
               "id": "cafe-coffee-cat1",
@@ -231,7 +231,7 @@ window.DEFAULT_MENU_DATA = {
                 },
                 {
                   "id": "cafe-coffee-flat-white-6",
-                  "name": "Flat White",
+                  "name": "Flat white",
                   "description": "",
                   "price": "$4.75",
                   "soldOut": false
@@ -246,27 +246,27 @@ window.DEFAULT_MENU_DATA = {
                 {
                   "id": "cafe-coffee-submarino-xl-8",
                   "name": "Submarino XL",
-                  "description": "Hot milk with a bar of dark chocolate melted in.",
+                  "description": "Leche caliente con una barra de chocolate amargo para derretir.",
                   "price": "$6.50",
                   "soldOut": false
                 },
                 {
                   "id": "cafe-coffee-iced-latte-9",
-                  "name": "Iced Latte",
+                  "name": "Iced latte",
                   "description": "",
                   "price": "$6.50",
                   "soldOut": false
                 },
                 {
                   "id": "cafe-coffee-iced-americano-10",
-                  "name": "Iced Americano",
+                  "name": "Iced americano",
                   "description": "",
                   "price": "$5.50",
                   "soldOut": false
                 },
                 {
                   "id": "cafe-coffee-espresso-tonic-11",
-                  "name": "Espresso Tonic",
+                  "name": "Espresso tonic",
                   "description": "",
                   "price": "$6.50",
                   "soldOut": false
@@ -277,7 +277,7 @@ window.DEFAULT_MENU_DATA = {
         },
         {
           "id": "cafe-cold-drinks-and-juices",
-          "label": "Cold Drinks & Juices",
+          "label": "Fríos y jugos",
           "categories": [
             {
               "id": "cafe-cold-drinks-and-juices-cat1",
@@ -287,21 +287,21 @@ window.DEFAULT_MENU_DATA = {
               "items": [
                 {
                   "id": "cafe-cold-drinks-and-juices-orange-juice-1",
-                  "name": "Orange Juice",
+                  "name": "Jugo de naranja",
                   "description": "",
                   "price": "$5.50",
                   "soldOut": false
                 },
                 {
                   "id": "cafe-cold-drinks-and-juices-mint-and-ginger-lemonade-2",
-                  "name": "Mint & Ginger Lemonade",
+                  "name": "Limonada menta y jengibre",
                   "description": "",
                   "price": "$5.50",
                   "soldOut": false
                 },
                 {
                   "id": "cafe-cold-drinks-and-juices-smoothie-3",
-                  "name": "Smoothie",
+                  "name": "Licuado",
                   "description": "",
                   "price": "$6.50",
                   "soldOut": false
@@ -312,7 +312,7 @@ window.DEFAULT_MENU_DATA = {
         },
         {
           "id": "cafe-bakery",
-          "label": "Bakery",
+          "label": "Panadería",
           "categories": [
             {
               "id": "cafe-bakery-cat1",
@@ -323,35 +323,35 @@ window.DEFAULT_MENU_DATA = {
                 {
                   "id": "cafe-bakery-medialunas-1",
                   "name": "Medialunas",
-                  "description": "Sweet, glazed Argentine-style croissants.",
+                  "description": "Dulces y glaseadas.",
                   "price": "$3.00",
                   "soldOut": false
                 },
                 {
                   "id": "cafe-bakery-mafalda-2",
                   "name": "Mafalda",
-                  "description": "Pastry filled with pastry cream.",
+                  "description": "Factura rellena de crema pastelera.",
                   "price": "$4.75",
                   "soldOut": false
                 },
                 {
                   "id": "cafe-bakery-cinnamon-roll-3",
-                  "name": "Cinnamon Roll",
+                  "name": "Roll de canela",
                   "description": "",
                   "price": "$5.50",
                   "soldOut": false
                 },
                 {
                   "id": "cafe-bakery-chocolate-bread-4",
-                  "name": "Chocolate Bread",
+                  "name": "Pan de chocolate",
                   "description": "",
                   "price": "$5.50",
                   "soldOut": false
                 },
                 {
                   "id": "cafe-bakery-chipa-x2-5",
-                  "name": "Chipa x2",
-                  "description": "Cheese bread rolls.",
+                  "name": "Chipá x2",
+                  "description": "Pancitos de queso.",
                   "price": "$5.50",
                   "soldOut": false
                 },
@@ -368,7 +368,7 @@ window.DEFAULT_MENU_DATA = {
         },
         {
           "id": "cafe-to-eat",
-          "label": "To Eat",
+          "label": "Para comer",
           "categories": [
             {
               "id": "cafe-to-eat-cat1",
@@ -378,28 +378,28 @@ window.DEFAULT_MENU_DATA = {
               "items": [
                 {
                   "id": "cafe-to-eat-avocado-toast-1",
-                  "name": "Avocado Toast",
-                  "description": "Sourdough with avocado and egg.",
+                  "name": "Tostón",
+                  "description": "Masa madre con palta y huevo.",
                   "price": "$11.50",
                   "soldOut": false
                 },
                 {
                   "id": "cafe-to-eat-grilled-ham-and-cheese-2",
-                  "name": "Grilled Ham & Cheese",
+                  "name": "Tostado de jamón y queso",
                   "description": "",
                   "price": "$10",
                   "soldOut": false
                 },
                 {
                   "id": "cafe-to-eat-aforo-sandwich-3",
-                  "name": "Aforo Sandwich",
-                  "description": "Tybo cheese, prosciutto, fresh arugula and roasted cherry tomatoes.",
+                  "name": "Sándwich Aforo",
+                  "description": "Queso tybo, jamón crudo, rúcula fresca y tomates cherry confitados.",
                   "price": "$14.50",
                   "soldOut": false
                 },
                 {
                   "id": "cafe-to-eat-greek-yogurt-with-granola-and-honey-4",
-                  "name": "Greek Yogurt with Granola & Honey",
+                  "name": "Yogurt griego con granola y miel",
                   "description": "",
                   "price": "$8",
                   "soldOut": false
@@ -420,15 +420,15 @@ window.DEFAULT_MENU_DATA = {
               "items": [
                 {
                   "id": "cafe-combos-aforo-on-combo-1",
-                  "name": "Aforo On Combo",
-                  "description": "Two slices of sourdough toast, egg, cream cheese, jam, ham and cheese. Comes with a latte, tea or orange juice.",
+                  "name": "Combo Aforo On",
+                  "description": "Dos tostadas de pan masa madre, huevo, queso crema, mermelada, jamón y queso. Incluye latte, infusión o jugo de naranja.",
                   "price": "$13",
                   "soldOut": false
                 },
                 {
                   "id": "cafe-combos-go-full-2",
-                  "name": "Go Full",
-                  "description": "Add granola and Greek yogurt to your combo.",
+                  "name": "Pedilo full",
+                  "description": "Sumá granola y yogurt griego a tu combo.",
                   "price": "+$2.50",
                   "soldOut": false
                 }
@@ -440,14 +440,14 @@ window.DEFAULT_MENU_DATA = {
     },
     "tapas.html": {
       "file": "tapas.html",
-      "title": "Tapas",
-      "eyebrow": "Menu",
-      "note": "Ask about our <strong>dessert of the day</strong>.",
+      "title": "Tapeo",
+      "eyebrow": "Carta",
+      "note": "Preguntá por nuestro <strong>postre del día</strong>.",
       "soldOut": false,
       "groups": [
         {
           "id": "tapas-to-share",
-          "label": "To Share",
+          "label": "Para compartir",
           "categories": [
             {
               "id": "tapas-to-share-cat1",
@@ -457,29 +457,29 @@ window.DEFAULT_MENU_DATA = {
               "items": [
                 {
                   "id": "tapas-to-share-board-1",
-                  "name": "Board",
-                  "description": "A selection of artisan cheeses and cold cuts with sourdough bread.",
+                  "name": "Tabla",
+                  "description": "Selección de quesos artesanales y fiambres con pan de masa madre.",
                   "price": "$26",
                   "soldOut": false
                 },
                 {
                   "id": "tapas-to-share-bruschetta-trio-2",
-                  "name": "Bruschetta Trio",
-                  "description": "I. Sourdough, blue cheese cream, prosciutto, walnuts and honey. II. Sourdough, baba ganoush, sprouts and chia seeds. III. Sourdough, stracciatella, roasted cherry tomato and basil.",
+                  "name": "Trilogía de bruschetta",
+                  "description": "I. Pan de masa madre, crema azul, jamón crudo, nuez y miel. II. Pan de masa madre, babaganush, brotes y semillas de chía. III. Pan de masa madre, stracciatella, cherry confitado y albahaca.",
                   "price": "$16",
                   "soldOut": false
                 },
                 {
                   "id": "tapas-to-share-pesto-broccoli-with-sourdough-3",
-                  "name": "Pesto Broccoli with Sourdough",
-                  "description": "Broccoli, pesto, garlic, ginger, scallions, pepper, almonds, parmesan, olive oil and lemon, with a fresh salad.",
+                  "name": "Brócoli al pesto con masa madre",
+                  "description": "Brócoli, pesto, ajo, jengibre, verdeo, pimiento, almendras, parmesano, oliva y limón junto a ensalada fresca.",
                   "price": "$13.50",
                   "soldOut": false
                 },
                 {
                   "id": "tapas-to-share-veggie-taquitos-4",
-                  "name": "Veggie Taquitos",
-                  "description": "Tomato cream base, four eggplant taquitos filled with ricotta and scallions, finished with melted parmesan.",
+                  "name": "Taquitos veggie",
+                  "description": "Base de crema de tomate, cuatro taquitos de berenjena rellenos de ricotta y verdeo con terminación de parmesano gratinado.",
                   "price": "$13.90",
                   "soldOut": false
                 }
@@ -499,15 +499,15 @@ window.DEFAULT_MENU_DATA = {
               "items": [
                 {
                   "id": "tapas-empanadas-vegetable-1",
-                  "name": "Vegetable",
-                  "description": "Chard, onion, mushrooms, mozzarella and walnuts.",
+                  "name": "De verdura",
+                  "description": "Acelga, cebolla, hongos, queso mozzarella y nuez.",
                   "price": "$4.50",
                   "soldOut": false
                 },
                 {
                   "id": "tapas-empanadas-beef-2",
-                  "name": "Beef",
-                  "description": "Strip steak, onion, egg, olives and scallions.",
+                  "name": "De carne",
+                  "description": "Bife de chorizo, cebolla, huevo, aceitunas y verdeo.",
                   "price": "$5",
                   "soldOut": false
                 }
@@ -517,7 +517,7 @@ window.DEFAULT_MENU_DATA = {
         },
         {
           "id": "tapas-sandwich",
-          "label": "Sandwich",
+          "label": "Sándwich",
           "categories": [
             {
               "id": "tapas-sandwich-cat1",
@@ -527,8 +527,8 @@ window.DEFAULT_MENU_DATA = {
               "items": [
                 {
                   "id": "tapas-sandwich-steak-sandwich-1",
-                  "name": "Steak Sandwich",
-                  "description": "Ciabatta, strip steak, parmesan, roasted cherry tomatoes and caramelized onions.",
+                  "name": "Sándwich de bife",
+                  "description": "Pan ciabatta, bife de chorizo, queso parmesano, tomate cherry confitado y cebolla caramelizada.",
                   "price": "$21",
                   "soldOut": false
                 }
@@ -538,7 +538,7 @@ window.DEFAULT_MENU_DATA = {
         },
         {
           "id": "tapas-desserts",
-          "label": "Desserts",
+          "label": "Postres",
           "categories": [
             {
               "id": "tapas-desserts-cat1",
@@ -548,8 +548,8 @@ window.DEFAULT_MENU_DATA = {
               "items": [
                 {
                   "id": "tapas-desserts-dessert-of-the-day-1",
-                  "name": "Dessert of the Day",
-                  "description": "Ask us what we're making today.",
+                  "name": "Postre del día",
+                  "description": "Consultanos cuál estamos haciendo hoy.",
                   "price": "$8",
                   "soldOut": false
                 }
@@ -561,14 +561,14 @@ window.DEFAULT_MENU_DATA = {
     },
     "drinks-vermouth-beer.html": {
       "file": "drinks-vermouth-beer.html",
-      "title": "Vermouth & Beer",
-      "eyebrow": "Drinks",
+      "title": "Vermut y cervezas",
+      "eyebrow": "Bebidas",
       "note": "",
       "soldOut": false,
       "groups": [
         {
           "id": "drinks-vermouth-beer-vermouth",
-          "label": "Vermouth",
+          "label": "Vermut",
           "categories": [
             {
               "id": "drinks-vermouth-beer-vermouth-cat1",
@@ -610,7 +610,7 @@ window.DEFAULT_MENU_DATA = {
         },
         {
           "id": "drinks-vermouth-beer-beer",
-          "label": "Beer",
+          "label": "Cerveza",
           "categories": [
             {
               "id": "drinks-vermouth-beer-beer-cat1",
@@ -640,14 +640,14 @@ window.DEFAULT_MENU_DATA = {
     },
     "drinks-cocktails.html": {
       "file": "drinks-cocktails.html",
-      "title": "Cocktails",
-      "eyebrow": "Drinks",
+      "title": "Cócteles",
+      "eyebrow": "Bebidas",
       "note": "",
       "soldOut": false,
       "groups": [
         {
           "id": "drinks-cocktails-classics",
-          "label": "Classics",
+          "label": "Clásicos",
           "categories": [
             {
               "id": "drinks-cocktails-classics-cat1",
@@ -657,14 +657,14 @@ window.DEFAULT_MENU_DATA = {
               "items": [
                 {
                   "id": "drinks-cocktails-classics-gin-and-tonic-1",
-                  "name": "Gin & Tonic",
+                  "name": "Gin tonic",
                   "description": "",
                   "price": "$9",
                   "soldOut": false
                 },
                 {
                   "id": "drinks-cocktails-classics-fernet-and-coke-2",
-                  "name": "Fernet & Coke",
+                  "name": "Fernet con coca",
                   "description": "",
                   "price": "$9",
                   "soldOut": false
@@ -685,7 +685,7 @@ window.DEFAULT_MENU_DATA = {
                 },
                 {
                   "id": "drinks-cocktails-classics-cynar-julep-5",
-                  "name": "Cynar Julep",
+                  "name": "Cynar julep",
                   "description": "",
                   "price": "$8.50",
                   "soldOut": false
@@ -706,21 +706,21 @@ window.DEFAULT_MENU_DATA = {
                 },
                 {
                   "id": "drinks-cocktails-classics-espresso-martini-8",
-                  "name": "Espresso Martini",
+                  "name": "Espresso martini",
                   "description": "",
                   "price": "$8.50",
                   "soldOut": false
                 },
                 {
                   "id": "drinks-cocktails-classics-cuba-libre-9",
-                  "name": "Cuba Libre",
+                  "name": "Cuba libre",
                   "description": "",
                   "price": "$8.50",
                   "soldOut": false
                 },
                 {
                   "id": "drinks-cocktails-classics-old-fashioned-10",
-                  "name": "Old Fashioned",
+                  "name": "Old fashioned",
                   "description": "",
                   "price": "$9.50",
                   "soldOut": false
@@ -734,7 +734,7 @@ window.DEFAULT_MENU_DATA = {
                 },
                 {
                   "id": "drinks-cocktails-classics-tequila-shot-12",
-                  "name": "Tequila Shot",
+                  "name": "Shot de tequila",
                   "description": "",
                   "price": "$5",
                   "soldOut": false
@@ -747,14 +747,14 @@ window.DEFAULT_MENU_DATA = {
     },
     "drinks-signature.html": {
       "file": "drinks-signature.html",
-      "title": "Signature Cocktails",
-      "eyebrow": "Drinks",
-      "note": "Our house infusions. Made to order.",
+      "title": "Cócteles de autor",
+      "eyebrow": "Bebidas",
+      "note": "Nuestras maceraciones de la casa. Se preparan al momento.",
       "soldOut": false,
       "groups": [
         {
           "id": "drinks-signature-house-creations",
-          "label": "House Creations",
+          "label": "De la casa",
           "categories": [
             {
               "id": "drinks-signature-house-creations-cat1",
@@ -765,14 +765,14 @@ window.DEFAULT_MENU_DATA = {
                 {
                   "id": "drinks-signature-house-creations-peach-bloom-1",
                   "name": "Peach Bloom",
-                  "description": "Gin infused with Fractal organic black tea, beet slices, rosemary and lemongrass.",
+                  "description": "Gin macerado en té negro orgánico Fractal, láminas de remolacha, romero y lemongrass.",
                   "price": "$10",
                   "soldOut": false
                 },
                 {
                   "id": "drinks-signature-house-creations-elysium-2",
                   "name": "Elysium",
-                  "description": "Gin infused with hibiscus and lavender, cranberry juice, lemon juice, simple syrup and aquafaba.",
+                  "description": "Gin macerado en hibiscus y lavanda, jugo de arándanos, jugo de limón, almíbar simple y aquafaba.",
                   "price": "$10",
                   "soldOut": false
                 }
@@ -784,14 +784,14 @@ window.DEFAULT_MENU_DATA = {
     },
     "drinks-wine.html": {
       "file": "drinks-wine.html",
-      "title": "Wine",
-      "eyebrow": "Drinks",
-      "note": "We also serve <strong>wine by the glass — $8</strong>.",
+      "title": "Vinos",
+      "eyebrow": "Bebidas",
+      "note": "También servimos <strong>vino por copa — $8</strong>.",
       "soldOut": false,
       "groups": [
         {
           "id": "drinks-wine-red",
-          "label": "Red",
+          "label": "Tintos",
           "categories": [
             {
               "id": "drinks-wine-red-cat1",
@@ -802,7 +802,7 @@ window.DEFAULT_MENU_DATA = {
                 {
                   "id": "drinks-wine-red-amalaya-malbec-1",
                   "name": "Amalaya — Malbec",
-                  "description": "Calchaquí Valley, Salta.",
+                  "description": "Valle Calchaquí, Salta.",
                   "price": "$31",
                   "soldOut": false
                 },
@@ -840,7 +840,7 @@ window.DEFAULT_MENU_DATA = {
         },
         {
           "id": "drinks-wine-white",
-          "label": "White",
+          "label": "Blancos",
           "categories": [
             {
               "id": "drinks-wine-white-cat1",
@@ -850,7 +850,7 @@ window.DEFAULT_MENU_DATA = {
               "items": [
                 {
                   "id": "drinks-wine-white-altar-uco-white-blend-1",
-                  "name": "Altar Uco — White Blend",
+                  "name": "Altar Uco — Blanco blend",
                   "description": "Gualtallary, Tupungato, Mendoza.",
                   "price": "$31",
                   "soldOut": false
@@ -875,7 +875,7 @@ window.DEFAULT_MENU_DATA = {
         },
         {
           "id": "drinks-wine-rose",
-          "label": "Rosé",
+          "label": "Rosados",
           "categories": [
             {
               "id": "drinks-wine-rose-cat1",
@@ -896,7 +896,7 @@ window.DEFAULT_MENU_DATA = {
         },
         {
           "id": "drinks-wine-by-the-glass",
-          "label": "By the Glass",
+          "label": "Por copa",
           "categories": [
             {
               "id": "drinks-wine-by-the-glass-cat1",
@@ -906,8 +906,8 @@ window.DEFAULT_MENU_DATA = {
               "items": [
                 {
                   "id": "drinks-wine-by-the-glass-wine-by-the-glass-1",
-                  "name": "Wine by the Glass",
-                  "description": "Ask about today's label.",
+                  "name": "Vino por copa",
+                  "description": "Consultanos la etiqueta del día.",
                   "price": "$8",
                   "soldOut": false
                 }
@@ -919,14 +919,14 @@ window.DEFAULT_MENU_DATA = {
     },
     "drinks-spirits.html": {
       "file": "drinks-spirits.html",
-      "title": "Spirits",
-      "eyebrow": "Drinks",
+      "title": "Destilados",
+      "eyebrow": "Bebidas",
       "note": "",
       "soldOut": false,
       "groups": [
         {
           "id": "drinks-spirits-american-whiskey",
-          "label": "American Whiskey",
+          "label": "Whisky americano",
           "categories": [
             {
               "id": "drinks-spirits-american-whiskey-cat1",
@@ -947,7 +947,7 @@ window.DEFAULT_MENU_DATA = {
         },
         {
           "id": "drinks-spirits-scotch-whisky",
-          "label": "Scotch Whisky",
+          "label": "Whisky escocés",
           "categories": [
             {
               "id": "drinks-spirits-scotch-whisky-cat1",
@@ -996,7 +996,7 @@ window.DEFAULT_MENU_DATA = {
         },
         {
           "id": "drinks-spirits-irish-whiskey",
-          "label": "Irish Whiskey",
+          "label": "Whisky irlandés",
           "categories": [
             {
               "id": "drinks-spirits-irish-whiskey-cat1",
@@ -1026,14 +1026,14 @@ window.DEFAULT_MENU_DATA = {
     },
     "drinks-zero-proof.html": {
       "file": "drinks-zero-proof.html",
-      "title": "Zero Proof",
-      "eyebrow": "Drinks",
+      "title": "Sin alcohol",
+      "eyebrow": "Bebidas",
       "note": "",
       "soldOut": false,
       "groups": [
         {
           "id": "drinks-zero-proof-refreshing",
-          "label": "Refreshing",
+          "label": "Para refrescar",
           "categories": [
             {
               "id": "drinks-zero-proof-refreshing-cat1",
@@ -1043,7 +1043,7 @@ window.DEFAULT_MENU_DATA = {
               "items": [
                 {
                   "id": "drinks-zero-proof-refreshing-water-1",
-                  "name": "Water",
+                  "name": "Agua",
                   "description": "",
                   "price": "$3",
                   "soldOut": false
@@ -1071,21 +1071,21 @@ window.DEFAULT_MENU_DATA = {
                 },
                 {
                   "id": "drinks-zero-proof-refreshing-non-alcoholic-beer-5",
-                  "name": "Non-Alcoholic Beer",
+                  "name": "Cerveza sin alcohol",
                   "description": "",
                   "price": "$6",
                   "soldOut": false
                 },
                 {
                   "id": "drinks-zero-proof-refreshing-mint-and-ginger-lemonade-6",
-                  "name": "Mint & Ginger Lemonade",
+                  "name": "Limonada menta y jengibre",
                   "description": "",
                   "price": "$5.50",
                   "soldOut": false
                 },
                 {
                   "id": "drinks-zero-proof-refreshing-orange-juice-7",
-                  "name": "Orange Juice",
+                  "name": "Jugo de naranja",
                   "description": "",
                   "price": "$5.50",
                   "soldOut": false
